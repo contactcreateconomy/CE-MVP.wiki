@@ -6,14 +6,15 @@
 
 | | |
 |---|---|
-| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4-01…P4-09 |
-| **Remaining** | P4: 2 · P5: 12 · P6: 18 · P7: 58 → **90 slices** |
+| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · **P4 code complete (P4-01…15)** |
+| **Remaining** | P4: E2E only · P5: 12 · P6: 18 · P7: 58 → **88 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Last commit** | Step 0 foundation (see git log) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P4-14 ∥ P4-15** — Post-detail mechanics: debate+list (CAP-093–097) · help accept/reopen + showcase URL (CAP-098–100). Last P4 code slices — then the exit-gate E2E (needs G1 + GLM/classifier keys).
+1. 🔜 **P4 exit-gate E2E** — needs **G1** (founder admin bootstrap) + **G3 `GLM_API_KEY`** + **G4 `MODERATION_CLASSIFIER_API_KEY`** on the deployment. Full pipeline: register source → poll → extract → cluster → forge → qualify → confirm claims → approve → inject → schedule → publish (CAP-046 re-run + CAP-057 cap) → `/discussions/[slug]` renders all 8 types, noindex.
+2. ⬜ Then: **Phase 5 — People** (P5-01 first; G6 Twilio before P5-02).
 2. ⬜ **P4-11** — Publish (after P4-10)
 3. ⬜ **P4-12** — Affiliate inventory (independent — good parallel pick)
 
@@ -21,6 +22,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-05 | ✅ **P4-14 + P4-15 post-detail mechanics** — debate cast/change (atomic), list add/vote/remove, help accept/reopen, showcase URL admission (CAP-100 full check + fail-closed allowlist). **PHASE 4 CODE COMPLETE** — only the exit-gate E2E remains (G1 + GLM/classifier keys). | `ee084a4` | +8 tests (315) |
 | 2026-09-05 | ✅ **P4-13 post-detail render** — getDetail/listByType/softDelete, CAP-092 live compare, CAP-049 structured CTAs, strangler route (postSeoMeta-first on /discussions/[slug]), Wave-2 noindex, publish writes postSeoMeta (CAP-051 base). | `f51228b` | +6 tests (307) |
 | 2026-09-05 | ✅ **P4-12 affiliate inventory** — 3-entity schema + administrator console (parent-gated CRUD, CAP-545 soft cascade) + CAP-049/050 inject/remove on the editorial surface with injection-time active verification + CAP-057 boundary. Widget catalog: 4 consoles. | `385550d` | +7 tests (301) |
 | 2026-09-05 | ✅ **P4-11 publish** — transactional candidate.publish (posts+postNews+revisions+embeddings+links), CAP-046 URL+staleness re-run, CAP-057 cap at the binding point, OQ5 failure outcome (stays scheduled + queue alert), scheduler arming + 5m sweeper cron, social derivatives (export-only). | `201a8e7` | +9 tests (294) |

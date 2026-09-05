@@ -2,6 +2,8 @@
 
 Post system, tool registry, qualification rulebook, ingestion/claims pipeline, forge + editorial console. Catalog: `docs/03-slices/SLICE-CATALOG-PHASE4.md`.
 
+**Status: ALL 15 SLICES CODE-COMPLETE (2026-09-05).** Remaining: the exit-gate E2E run (needs G1 + GLM/classifier keys).
+
 **Exit gate (quoted):** *"a sourced article passes the deterministic gate, operator approves claim-by-claim, publishes with affiliate injection capped."* Concretely: source poll → extract → cluster → forge → qualify (live) → claim-by-claim confirm → approve (fail-closed) → inventory-verified inject → schedule → publish with CAP-046 re-run + CAP-057 cap ≤2/post + ≤1/tool. Addendum: `/p/[slug]` (build as **`/discussions/[slug]`**) renders all 8 types via CAP-090 with Wave-2 noindex; mechanic writes exist for debate/list/help/showcase.
 
 ## Slice status
