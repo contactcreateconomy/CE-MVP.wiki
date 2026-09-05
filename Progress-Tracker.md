@@ -22,6 +22,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-05 | **G1 founder bootstrap executed** — CAP-007 grantFounder built + run (administrator/global/active for the founder; idempotent + email-guard verified live); assertAdminPermission confirmed roleAssignments-only; SETUP.md rollback documented. Founder browser sign-in check remains (P2-AUTH-CUTOVER condition 2). | `c8e052f` | — |
 | 2026-09-05 | ✅ **P4-14 + P4-15 post-detail mechanics** — debate cast/change (atomic), list add/vote/remove, help accept/reopen, showcase URL admission (CAP-100 full check + fail-closed allowlist). **PHASE 4 CODE COMPLETE** — only the exit-gate E2E remains (G1 + GLM/classifier keys). | `ee084a4` | +8 tests (315) |
 | 2026-09-05 | ✅ **P4-13 post-detail render** — getDetail/listByType/softDelete, CAP-092 live compare, CAP-049 structured CTAs, strangler route (postSeoMeta-first on /discussions/[slug]), Wave-2 noindex, publish writes postSeoMeta (CAP-051 base). | `f51228b` | +6 tests (307) |
 | 2026-09-05 | ✅ **P4-12 affiliate inventory** — 3-entity schema + administrator console (parent-gated CRUD, CAP-545 soft cascade) + CAP-049/050 inject/remove on the editorial surface with injection-time active verification + CAP-057 boundary. Widget catalog: 4 consoles. | `385550d` | +7 tests (301) |

@@ -30,7 +30,7 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 
 | # | Gate | Blocks | Status |
 |---|---|---|---|
-| G1 | Founder bootstrap: create `roleAssignments` admin row + verify ([docs/FOUNDER-BOOTSTRAP.md](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/docs/FOUNDER-BOOTSTRAP.md)) | auth cutover, testing any `/admin` surface incl. editorial console | ⬜ **needed before verifying P4-10+ UI** |
+| G1 | Founder bootstrap: create `roleAssignments` admin row + verify ([docs/FOUNDER-BOOTSTRAP.md](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/docs/FOUNDER-BOOTSTRAP.md)) | auth cutover, testing any `/admin` surface incl. editorial console | 🔶 **row granted + verified via CLI (2026-09-05, CAP-007 grantFounder)** — founder browser sign-in check remains |
 | G2 | `pnpm add @convex-dev/rate-limiter` + wire into mutation ctx ([DEV-HANDOFF #3](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/docs/DEV-HANDOFF.md)) | rate-limit enforcement (CAP-020 keys exist but don't bind) | ⬜ quick win, do with next P4 slice |
 | G3 | `MODERATION_CLASSIFIER_API_KEY` (H-SAFE classifier) | **entire content pipeline** once forge is live (fail-closed hold) | ⬜ before P4 E2E exit-gate run |
 | G4 | `GLM_API_KEY` (+ optional `GLM_API_BASE`/`GLM_MODEL`) | claims.extract + soft scores + forge drafting (all fail closed) | ⬜ before P4 E2E exit-gate run |
