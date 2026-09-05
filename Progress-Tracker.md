@@ -9,19 +9,21 @@
 | **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · **P4 code complete (P4-01…15)** |
 | **Remaining** | P4: E2E only · P5: 12 · P6: 18 · P7: 58 → **88 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
-| **Last commit** | Step 0 foundation (see git log) |
+| **Branch** | `001-phase4` (PR target: `001-default`) |
+| **Last commit** | `05e448b` — AGENTS.md post-P4 status refresh (2026-09-05) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P4 exit-gate E2E** — needs **G1** (founder admin bootstrap) + **G3 `GLM_API_KEY`** + **G4 `MODERATION_CLASSIFIER_API_KEY`** on the deployment. Full pipeline: register source → poll → extract → cluster → forge → qualify → confirm claims → approve → inject → schedule → publish (CAP-046 re-run + CAP-057 cap) → `/discussions/[slug]` renders all 8 types, noindex.
-2. ⬜ Then: **Phase 5 — People** (P5-01 first; G6 Twilio before P5-02).
-2. ⬜ **P4-11** — Publish (after P4-10)
-3. ⬜ **P4-12** — Affiliate inventory (independent — good parallel pick)
+1. 🔜 **P4 exit-gate E2E** — needs **G3 `GLM_API_KEY`** + **G4 `MODERATION_CLASSIFIER_API_KEY`** on the deployment (G1 executed, G2/G5 closed). Full pipeline: register source → poll → extract → cluster → forge → qualify → confirm claims → approve → inject → schedule → publish (CAP-046 re-run + CAP-057 cap) → `/discussions/[slug]` renders all 8 types, noindex.
+2. ⬜ Founder browser sign-in check on `/admin` (P2-AUTH-CUTOVER condition 2 — founder-only).
+3. ⬜ Then: **Phase 5 — People** (P5-01 first; G6 Twilio before P5-02).
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-05 | **Branch renamed `001-default` → `001-phase4` + AGENTS.md post-P4 status refresh** — status snapshot now records: Phases 1–4 code-complete, 315 tests, live dev deployment active, G1 executed; blocked list narrowed to GLM + classifier keys; Turbopack-restart and `convex run` colon-form gotchas documented. | `05e448b` | PR target stays `001-default` |
+| 2026-09-05 | **`/admin` crash fixed for signed-out visitors** — two layers: `getWidgetCatalog` now degrades to `[]` for anonymous/non-staff (Convex `useQuery` rethrows — `?? []` can't catch), and the admin layout gates on `useConvexAuth` (loading spinner → sign-in prompt → empty-catalog state) with hooks kept in rules-of-hooks order. Root cause also included a stale Turbopack dev-server graph (restart fixed). | `6ca5590` | verified live: /admin → 200, 315/315 tests, lint 0 |
 | 2026-09-05 | **G1 founder bootstrap executed** — CAP-007 grantFounder built + run (administrator/global/active for the founder; idempotent + email-guard verified live); assertAdminPermission confirmed roleAssignments-only; SETUP.md rollback documented. Founder browser sign-in check remains (P2-AUTH-CUTOVER condition 2). | `c8e052f` | — |
 | 2026-09-05 | ✅ **P4-14 + P4-15 post-detail mechanics** — debate cast/change (atomic), list add/vote/remove, help accept/reopen, showcase URL admission (CAP-100 full check + fail-closed allowlist). **PHASE 4 CODE COMPLETE** — only the exit-gate E2E remains (G1 + GLM/classifier keys). | `ee084a4` | +8 tests (315) |
 | 2026-09-05 | ✅ **P4-13 post-detail render** — getDetail/listByType/softDelete, CAP-092 live compare, CAP-049 structured CTAs, strangler route (postSeoMeta-first on /discussions/[slug]), Wave-2 noindex, publish writes postSeoMeta (CAP-051 base). | `f51228b` | +6 tests (307) |

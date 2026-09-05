@@ -1,6 +1,6 @@
 # Development Roadmap
 
-The build is organized as **132 slices across 7 phases**, defined in [`docs/03-slices/`](https://github.com/contactcreateconomy/CE-MVP/tree/001-default/docs/03-slices). Waves (in contracts) are *spec* order; **phases are build order** (audit Part D). Every slice is ≤2 days, cites CAP-IDs, its contract, dependencies, files, and verbatim acceptance criteria.
+The build is organized as **132 slices across 7 phases**, defined in [`docs/03-slices/`](https://github.com/contactcreateconomy/CE-MVP/tree/001-phase4/docs/03-slices). Waves (in contracts) are *spec* order; **phases are build order** (audit Part D). Every slice is ≤2 days, cites CAP-IDs, its contract, dependencies, files, and verbatim acceptance criteria.
 
 ## Phase overview
 
@@ -9,7 +9,7 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 | P1 | Schema + platform spine | 11 | ✅ complete |
 | P2 | Identity + entry | 8 | ✅ complete |
 | P3 | Admin shell + shared components | 11 | ✅ complete |
-| P4 | Content core (post system, tools, qualification, ingestion, editorial) | 15 | 🔶 **in progress** — `P4-01`…`09` done, `P4-10`…`15` remaining |
+| P4 | Content core (post system, tools, qualification, ingestion, editorial) | 15 | ✅ **code complete** (`P4-01`…`15`, 2026-09-05) — exit-gate E2E pending (G3+G4) |
 | P5 | People (discussions, profiles, personas) | 12 | ⬜ |
 | P6 | Distribution + money (feed, search, resources, storefront) | 18 | ⬜ |
 | P7A | AdminCore (admin home, support, wiki, readiness) | 11 | ⬜ |
@@ -30,11 +30,11 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 
 | # | Gate | Blocks | Status |
 |---|---|---|---|
-| G1 | Founder bootstrap: create `roleAssignments` admin row + verify ([docs/FOUNDER-BOOTSTRAP.md](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/docs/FOUNDER-BOOTSTRAP.md)) | auth cutover, testing any `/admin` surface incl. editorial console | 🔶 **row granted + verified via CLI (2026-09-05, CAP-007 grantFounder)** — founder browser sign-in check remains |
-| G2 | `pnpm add @convex-dev/rate-limiter` + wire into mutation ctx ([DEV-HANDOFF #3](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/docs/DEV-HANDOFF.md)) | rate-limit enforcement (CAP-020 keys exist but don't bind) | ⬜ quick win, do with next P4 slice |
-| G3 | `MODERATION_CLASSIFIER_API_KEY` (H-SAFE classifier) | **entire content pipeline** once forge is live (fail-closed hold) | ⬜ before P4 E2E exit-gate run |
-| G4 | `GLM_API_KEY` (+ optional `GLM_API_BASE`/`GLM_MODEL`) | claims.extract + soft scores + forge drafting (all fail closed) | ⬜ before P4 E2E exit-gate run |
-| G5 | **A10 evidence/diff panel founder sign-off** (wave-4-editorial NEEDS HUMAN REVIEW; interaction defined by DECISIONS-LOCKED #10 two-pane) | final polish of editorial console UI (P4-09 built core; P4-10 decision surfaces) | ⬜ ask founder when starting P4-10 |
+| G1 | Founder bootstrap: create `roleAssignments` admin row + verify ([docs/FOUNDER-BOOTSTRAP.md](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/docs/FOUNDER-BOOTSTRAP.md)) | auth cutover, testing any `/admin` surface incl. editorial console | 🔶 **row granted + verified via CLI (2026-09-05, CAP-007 grantFounder)** — founder browser sign-in check remains |
+| G2 | `pnpm add @convex-dev/rate-limiter` + wire into mutation ctx ([DEV-HANDOFF #3](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/docs/DEV-HANDOFF.md)) | rate-limit enforcement (CAP-020 keys exist but don't bind) | ✅ **closed 2026-09-05** — v0.3.2 installed + wired in P4 Step 0; CAP-015 email gate enforced live |
+| G3 | `MODERATION_CLASSIFIER_API_KEY` (H-SAFE classifier) | **entire content pipeline** once forge is live (fail-closed hold) | ⛔ **the remaining pipeline blocker** — set before P4 E2E exit-gate run |
+| G4 | `GLM_API_KEY` (+ optional `GLM_API_BASE`/`GLM_MODEL`) | claims.extract + soft scores + forge drafting (all fail closed) | ⛔ **the remaining pipeline blocker** — set before P4 E2E exit-gate run |
+| G5 | **A10 evidence/diff panel founder sign-off** (wave-4-editorial NEEDS HUMAN REVIEW; interaction defined by DECISIONS-LOCKED #10 two-pane) | final polish of editorial console UI (P4-09 built core; P4-10 decision surfaces) | ✅ **closed 2026-09-05** — founder approved proceeding with A10 **v1** at P4-10 |
 | G6 | Twilio Verify (package + `TWILIO_*` env) | P5-02 comment eligibility (CAP-141 mobile verify) | ⬜ at P5 start |
 | G7 | PostHog (`posthog-js` + keys) | P7T-13 CMP consent gate | ⬜ at P7 |
 | G8 | Email provider (Resend/SendGrid + `EMAIL_FROM`) | magic-link in production only (dev logs token) | ⬜ pre-launch |
@@ -52,8 +52,6 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 
 ## What's next, concretely
 
-1. Clear G1–G2 (~30 min total).
-2. `P4-10` → `P4-11` (sequential pair).
-3. `P4-12` in parallel (any time before inject resolution).
-4. `P4-13`, then `P4-14` ∥ `P4-15`.
-5. Run the P4 exit-gate E2E with G3+G4 set → start Phase 5.
+1. Set **G3 + G4** keys on the deployment (`npx convex env set …`) → run the **P4 exit-gate E2E** (full pipeline: source → … → publish → `/discussions/[slug]` renders all 8 types, noindex).
+2. Founder browser sign-in check on `/admin` (P2-AUTH-CUTOVER condition 2).
+3. Start **Phase 5 — People** (P5-01 first; G6 Twilio before P5-02). Persona fences deferred from P4 land at P5-08/09 (CAP-048 regen, CAP-047/051 fan-out).

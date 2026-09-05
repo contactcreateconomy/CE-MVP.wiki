@@ -1,8 +1,8 @@
-# Phase 4 — Content Core (in progress)
+# Phase 4 — Content Core (code complete — exit-gate E2E pending)
 
 Post system, tool registry, qualification rulebook, ingestion/claims pipeline, forge + editorial console. Catalog: `docs/03-slices/SLICE-CATALOG-PHASE4.md`.
 
-**Status: ALL 15 SLICES CODE-COMPLETE (2026-09-05).** Remaining: the exit-gate E2E run (needs G1 + GLM/classifier keys).
+**Status: ALL 15 SLICES CODE-COMPLETE (2026-09-05).** Remaining: the exit-gate E2E run — needs **G3 `GLM_API_KEY`** + **G4 `MODERATION_CLASSIFIER_API_KEY`** (G1 executed 2026-09-05; founder browser sign-in check still pending).
 
 **Exit gate (quoted):** *"a sourced article passes the deterministic gate, operator approves claim-by-claim, publishes with affiliate injection capped."* Concretely: source poll → extract → cluster → forge → qualify (live) → claim-by-claim confirm → approve (fail-closed) → inventory-verified inject → schedule → publish with CAP-046 re-run + CAP-057 cap ≤2/post + ≤1/tool. Addendum: `/p/[slug]` (build as **`/discussions/[slug]`**) renders all 8 types via CAP-090 with Wave-2 noindex; mechanic writes exist for debate/list/help/showcase.
 
@@ -23,8 +23,8 @@ Post system, tool registry, qualification rulebook, ingestion/claims pipeline, f
 | P4-11 | Publish: candidate.publish + re-run checks + persona density + social | P4-10, P4-02, P4-04 | ✅ 2026-09-05 `201a8e7` |
 | P4-12 | Affiliate-inventory console + inject/remove | P3-01/04, P1-06 (**not** P4-11 — but must land before inject resolves links) | ✅ 2026-09-05 `385550d` |
 | P4-13 | Post-detail base render + type index + SEO SSR | P4-01/02/03/04 | ✅ 2026-09-05 `f51228b` |
-| P4-14 | Post-detail mechanics: debate + list | P4-13, P2-03, P1-09 | ⬜ |
-| P4-15 | Post-detail mechanics: Help accept/reopen + Showcase URL | P4-13 | ⬜ |
+| P4-14 | Post-detail mechanics: debate + list | P4-13, P2-03, P1-09 | ✅ 2026-09-05 `ee084a4` |
+| P4-15 | Post-detail mechanics: Help accept/reopen + Showcase URL | P4-13 | ✅ 2026-09-05 `ee084a4` |
 
 ## Order & parallelization
 

@@ -1,10 +1,10 @@
 # Working Agreements — the no-context-mismatch protocol
 
-Follow this every dev session, whether you're a human or an AI agent. Full detail lives in [`AGENTS.md`](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/AGENTS.md) and [`docs/AGENT-START-HERE.md`](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/docs/AGENT-START-HERE.md) — this page is the binding summary.
+Follow this every dev session, whether you're a human or an AI agent. Full detail lives in [`AGENTS.md`](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/AGENTS.md) and [`docs/AGENT-START-HERE.md`](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/docs/AGENT-START-HERE.md) — this page is the binding summary.
 
 ## Session start ritual (every time)
 
-1. Read [`AGENTS.md`](https://github.com/contactcreateconomy/CE-MVP/blob/001-default/AGENTS.md) (repo root).
+1. Read [`AGENTS.md`](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/AGENTS.md) (repo root).
 2. Check [[Progress Tracker]] → take the **top "Next up"** slice (never skip ahead past an unmet dependency).
 3. Read the slice's entry in `docs/03-slices/SLICE-CATALOG-PHASE*.md` — scope, deps, files, **verbatim acceptance criteria**.
 4. Read the slice's contract `docs/02-contracts/wave-N/CONTRACT-*-FINAL.md` (UI/states/actions) and, if backend-heavy, its module sheet `docs/05-build-sheets/M#-*.md`.

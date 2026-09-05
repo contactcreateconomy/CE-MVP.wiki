@@ -6,7 +6,7 @@
 - [[Progress Tracker]]
 
 **Phases**
-- [[Phase 4 — Content Core]] *(in progress)*
+- [[Phase 4 — Content Core]] *(code complete)*
 - [[Phase 5 — People]]
 - [[Phase 6 — Distribution & Money]]
 - [[Phase 7 — AdminCore]]
