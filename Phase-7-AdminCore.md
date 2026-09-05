@@ -18,4 +18,4 @@ Admin home composition, interventions, support console, admin wiki, launch readi
 | P7A-10 | Readiness evaluate + helper + platformHealth schema | P2-01, P3-08/10, P7T-13, P3-01 | ⬜ |
 | P7A-11 | /admin/readiness checklist UI + Founder query | P7A-10, P7A-01, P3-01/02 | ⬜ |
 
-**Notes:** P7A-07 needs the rate-limiter installed (gate G2 if still pending). E1 (BetaBanner ungoverned) is consumed, not solved, by P7A-09. P7A-10's consent category FAILs until P7T-13 lands — order accordingly (or accept the honest failure).
+**Notes:** ⚠ P7A-10 must switch readiness reads to the **latest** row (P2-01 admission + P3-08 setter currently read `.first()` = oldest — equivalent today with ≤1 row, diverges once evaluations re-run). P7A-07 needs the rate-limiter installed (gate G2 if still pending). E1 (BetaBanner ungoverned) is consumed, not solved, by P7A-09. P7A-10's consent category FAILs until P7T-13 lands — order accordingly (or accept the honest failure).

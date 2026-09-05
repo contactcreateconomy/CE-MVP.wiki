@@ -21,6 +21,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-05 | **P1–P3 audit**: live-verified exit gates (fail-closed admission, sealed/unregistered key rejection, seed idempotency, E5 gate); fixed 2 runtime-breaking bugs (eventCatalog never seeded → waitlist.join/finalizeBootstrap would fail; rawEvents missing required isAiPersona) + 1 logic bug (casUpdate bypassed the signup.mode E5 readiness gate); widget catalog seeded (DEV-HANDOFF #5). P3 identity-gated checks still need G1. | `pending` | see CHANGELOG |
 | 2026-09-05 | Repo bootstrapped: git clean (127MB→1.5MB), docs+LICENSE+CI(→removed per founder), Convex dev deployment connected, 6 push-blocker bugs fixed, lint 0 errors, 279/279 tests | `4ed7401`, `a789af2` | CHANGELOG has full detail |
 | 2026-09-05 | ✅ P1–P3 + P4-01…09 (pre-existing from PRD engagement; verified: typecheck/lint/tests) | pre-repo | per PROJECT-STATUS.md |
 
