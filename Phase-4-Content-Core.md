@@ -20,7 +20,7 @@ Post system, tool registry, qualification rulebook, ingestion/claims pipeline, f
 | **P4-10** | **Editorial decisions: approve / reject / schedule + regen** | P4-09, P3-06, P1-06 | ✅ 2026-09-05 `a305279` |
 | P4-11 | Publish: candidate.publish + re-run checks + persona density + social | P4-10, P4-02, P4-04 | ✅ 2026-09-05 `201a8e7` |
 | P4-12 | Affiliate-inventory console + inject/remove | P3-01/04, P1-06 (**not** P4-11 — but must land before inject resolves links) | ✅ 2026-09-05 `385550d` |
-| P4-13 | Post-detail base render + type index + SEO SSR | P4-01/02/03/04 | 🔜 next up |
+| P4-13 | Post-detail base render + type index + SEO SSR | P4-01/02/03/04 | ✅ 2026-09-05 `f51228b` |
 | P4-14 | Post-detail mechanics: debate + list | P4-13, P2-03, P1-09 | ⬜ |
 | P4-15 | Post-detail mechanics: Help accept/reopen + Showcase URL | P4-13 | ⬜ |
 

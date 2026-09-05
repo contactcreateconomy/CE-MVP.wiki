@@ -7,13 +7,13 @@
 | | |
 |---|---|
 | **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4-01…P4-09 |
-| **Remaining** | P4: 3 · P5: 12 · P6: 18 · P7: 58 → **91 slices** |
+| **Remaining** | P4: 2 · P5: 12 · P6: 18 · P7: 58 → **90 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Last commit** | Step 0 foundation (see git log) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P4-13** — Post-detail render (posts.getDetail/listByType/softDelete + compare.render + SSR noindex + strangler route on /discussions/[slug]; then P4-14 ∥ P4-15)
+1. 🔜 **P4-14 ∥ P4-15** — Post-detail mechanics: debate+list (CAP-093–097) · help accept/reopen + showcase URL (CAP-098–100). Last P4 code slices — then the exit-gate E2E (needs G1 + GLM/classifier keys).
 2. ⬜ **P4-11** — Publish (after P4-10)
 3. ⬜ **P4-12** — Affiliate inventory (independent — good parallel pick)
 
@@ -21,6 +21,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-05 | ✅ **P4-13 post-detail render** — getDetail/listByType/softDelete, CAP-092 live compare, CAP-049 structured CTAs, strangler route (postSeoMeta-first on /discussions/[slug]), Wave-2 noindex, publish writes postSeoMeta (CAP-051 base). | `f51228b` | +6 tests (307) |
 | 2026-09-05 | ✅ **P4-12 affiliate inventory** — 3-entity schema + administrator console (parent-gated CRUD, CAP-545 soft cascade) + CAP-049/050 inject/remove on the editorial surface with injection-time active verification + CAP-057 boundary. Widget catalog: 4 consoles. | `385550d` | +7 tests (301) |
 | 2026-09-05 | ✅ **P4-11 publish** — transactional candidate.publish (posts+postNews+revisions+embeddings+links), CAP-046 URL+staleness re-run, CAP-057 cap at the binding point, OQ5 failure outcome (stays scheduled + queue alert), scheduler arming + 5m sweeper cron, social derivatives (export-only). | `201a8e7` | +9 tests (294) |
 | 2026-09-05 | ✅ **P4-10 editorial decisions** — approve (fail-closed CAP-040/041/542), reject (CAP-044 retained reason), schedule (CAP-054 fire-time, register-faithful no-audit), regen (CAP-042 ≤3 attempts + exhausted). Decision bar live on /admin/editorial. persona.regenComment fenced to P5. | `a305279` | +6 tests (285) |
