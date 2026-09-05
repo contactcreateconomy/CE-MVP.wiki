@@ -18,6 +18,8 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 | P7O | Ops (analytics, reliability, UTM/SEO, cleanup) | 10 | ⬜ |
 | P7T | Trust (notifications, appeals, legal intake, CMP) | 13 | ⬜ |
 
+*(Header counts sum to 133 because P1-01 is split into 01a/01b — the canonical total is **132 slices*.)*
+
 ## Build order & parallelism
 
 - **Phases are sequential (P4 → P5 → P6 → P7); slices within a phase follow their dependency graphs** (each phase page lists the order and what can go parallel).
@@ -50,4 +52,8 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 
 ## What's next, concretely
 
-1. Clear G1–G2 (30 min total) → 2. `P4-10` → `P4-11` (sequential) → 3. `P4-12` (any time before inject resolution) → 4. `P4-13` → then `P4-14` ∥ `P4-15` → 5. Run the P4 exit-gate E2E with G3+G4 set → Phase 5.
+1. Clear G1–G2 (~30 min total).
+2. `P4-10` → `P4-11` (sequential pair).
+3. `P4-12` in parallel (any time before inject resolution).
+4. `P4-13`, then `P4-14` ∥ `P4-15`.
+5. Run the P4 exit-gate E2E with G3+G4 set → start Phase 5.
