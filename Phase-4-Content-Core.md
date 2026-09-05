@@ -17,8 +17,8 @@ Post system, tool registry, qualification rulebook, ingestion/claims pipeline, f
 | P4-07 | M3 qualify orchestrator + live/replay split | P4-06 | ✅ |
 | P4-08 | Ingestion: sources console + pollers + claims.extract + cluster.build | P4-07 | ✅ *(push-fixed 2026-09-05: runtime split pollers/pollersData)* |
 | P4-09 | Forge: forge.draft + citations + editorial workspace core | P4-08 | ✅ |
-| **P4-10** | **Editorial decisions: approve / reject / schedule + regen** | P4-09, P3-06, P1-06 | 🔜 **next up** |
-| P4-11 | Publish: candidate.publish + re-run checks + persona density + social | P4-10, P4-02, P4-04 | ⬜ |
+| **P4-10** | **Editorial decisions: approve / reject / schedule + regen** | P4-09, P3-06, P1-06 | ✅ 2026-09-05 `a305279` |
+| P4-11 | Publish: candidate.publish + re-run checks + persona density + social | P4-10, P4-02, P4-04 | 🔜 next up |
 | P4-12 | Affiliate-inventory console + inject/remove | P3-01/04, P1-06 (**not** P4-11 — but must land before inject resolves links) | ⬜ |
 | P4-13 | Post-detail base render + type index + SEO SSR | P4-01/02/03/04 | ⬜ |
 | P4-14 | Post-detail mechanics: debate + list | P4-13, P2-03, P1-09 | ⬜ |
