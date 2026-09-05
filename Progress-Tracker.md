@@ -7,14 +7,13 @@
 | | |
 |---|---|
 | **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4-01…P4-09 |
-| **Remaining** | P4: 4 · P5: 12 · P6: 18 · P7: 58 → **92 slices** |
+| **Remaining** | P4: 3 · P5: 12 · P6: 18 · P7: 58 → **91 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Last commit** | Step 0 foundation (see git log) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P4-12** — Affiliate inventory console + CAP-049/050 inject/remove (schema + 3 entities + console; provides the inject staging publish validates)
-2. ⬜ **P4-13** — Post-detail render (→ then P4-14 ∥ P4-15)
+1. 🔜 **P4-13** — Post-detail render (posts.getDetail/listByType/softDelete + compare.render + SSR noindex + strangler route on /discussions/[slug]; then P4-14 ∥ P4-15)
 2. ⬜ **P4-11** — Publish (after P4-10)
 3. ⬜ **P4-12** — Affiliate inventory (independent — good parallel pick)
 
@@ -22,6 +21,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-05 | ✅ **P4-12 affiliate inventory** — 3-entity schema + administrator console (parent-gated CRUD, CAP-545 soft cascade) + CAP-049/050 inject/remove on the editorial surface with injection-time active verification + CAP-057 boundary. Widget catalog: 4 consoles. | `385550d` | +7 tests (301) |
 | 2026-09-05 | ✅ **P4-11 publish** — transactional candidate.publish (posts+postNews+revisions+embeddings+links), CAP-046 URL+staleness re-run, CAP-057 cap at the binding point, OQ5 failure outcome (stays scheduled + queue alert), scheduler arming + 5m sweeper cron, social derivatives (export-only). | `201a8e7` | +9 tests (294) |
 | 2026-09-05 | ✅ **P4-10 editorial decisions** — approve (fail-closed CAP-040/041/542), reject (CAP-044 retained reason), schedule (CAP-054 fire-time, register-faithful no-audit), regen (CAP-042 ≤3 attempts + exhausted). Decision bar live on /admin/editorial. persona.regenComment fenced to P5. | `a305279` | +6 tests (285) |
 | 2026-09-05 | **P4 Step 0 foundation** (validation + fixes): postTypeConfig seeded (R-TYP blocker cleared, 8 active types live), editorial queries role-gated, posts.ts URL/extension defects fixed, rate-limiter component installed + CAP-015 email gate enforced live (**G2 CLOSED**), rulebook seeded. P4-10 unblocked; G1 still needed for UI verification. | `pending` | see CHANGELOG |
