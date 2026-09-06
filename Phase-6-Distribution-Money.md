@@ -11,8 +11,8 @@ Feed system, search, resource store, seller storefront + affiliate. Catalog: `do
 | P6-01 | M9 distribution schema | P4-01, P5-01 | ✅ 2026-09-06 `fbae2af` |
 | P6-02 | M9 system writers: crons + projections + hero | P6-01, P1-04, P5-04, P4-08 | ✅ 2026-09-06 `7ba31b0` |
 | P6-03 | /feed + / (authed): four sorts, session controls | P6-01/02, P2-06, P5-03, P4-13 (consume `posts.listByType`) | ✅ 2026-09-06 `535cabb` |
-| P6-04 | /admin/curation: hero/featured/emergency-pull | P6-01, P3-01/03/04/06, P1-06 | ⬜ |
-| P6-05 | /search keyword | P4-01/04, P1-01a, P1-07 | ⬜ |
+| P6-04 | /admin/curation: hero/featured/emergency-pull | P6-01, P3-01/03/04/06, P1-06 | ✅ 2026-09-06 `185782d` |
+| P6-05 | /search keyword | P4-01/04, P1-01a, P1-07 | ✅ 2026-09-06 `185782d` |
 | P6-06 | M10 resource-store schema | P1-01a, P1-03, P4-01 | ✅ 2026-09-06 `22f4f92` |
 | P6-07 | /resources library + acquire/quota + ledger call-site | P6-06, P5-05, P2-03, P1-05 | ⬜ |
 | P6-08 | /resources/[slug]/view sandboxed PDF (INV-6) | P6-06/07, P1-05 | ⬜ |

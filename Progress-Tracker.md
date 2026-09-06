@@ -10,11 +10,11 @@
 | **Remaining** | P4: E2E only (keys deferred) · P5: 8 · P6: 18 · P7: 58 → **84 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
-| **Done** | P1–P5 code complete · **P6: 5/18** |
-| **Remaining** | P4/P5: E2Es only (keys deferred) · P6: 13 · P7: 58 → **71 slices** |
+| **Done** | P1–P5 code complete · **P6: 7/18 (01–05)** |
+| **Remaining** | P4/P5: E2Es only (keys deferred) · P6: 11 · P7: 58 → **69 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P4 in `001-phase4`; PR target: `001-default`) |
-| **Last commit** | `535cabb` — P6-03 canonical /feed (2026-09-06) |
+| **Last commit** | `185782d` — P6-04/05 curation + search (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
@@ -25,6 +25,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P6-04 curation + P6-05 search** — setFeatured (M13 gate + cadence caps, cycle=24h flagged), heroUpsert (6-status lifecycle, OQ4 no invented names), pullFeatured (admin-only, status-only patch); CAP-423 firewall test-enforced; /admin/curation console. searchQuery (quoted scope, users.username/displayName NOT profiles, identical anon/member results), searchLog companion mutation (rawEvents; queries can't write) w/ queryLength only; canonical /search. | `185782d` | +15 tests (547) |
 | 2026-09-06 | ✅ **P6-03 canonical /feed** — four sorts (index scans; anonymous→Hot; member-only Fav w/ saved-comments E5; persona-firewall), chrome (hero 4–6 + Community Top, Vibing A7-degrade, Featured pulled-never-renders, Podium forming, type nav), hide/mute→feedSessions + report→reports (l.239 first writer) + unhide (CAP-553), why-drawer (CAP-199), snapshot cursors (CAP-198); saves (l.82) + reports tables land; legacy demo feed retired from /feed (00-TRANSITION); feed.card_action seeded. | `535cabb` | +16 tests (532) |
 | 2026-09-06 | ✅ **P6-01/06/12 schema tracks + P6-02 M9 writers** — M9 (11 tables: scores/buckets/exploration/hero×2/vibing×3/cards/podium/feedSessions), M10 (12 tables: resources pipeline, no dmcaNotices), M11 (14 tables + distributions; storefrontLinks validationState-only F-01 guard); CAP-565 Distribution at bootstrap; CAP-571 platform-curated store (reserved isStaff identity, locked fixture links — seeded live); CAP-572 subIdRegistry (amazon not-permitted — seeded live); M9 writers: distribution rank recompute (leased dirty-queue, Bayesian top), exploration (exposure-deficit, INV-4), vibing (human-only, ≥3+≥2, cooldown), cards (neutral fallback, human-Best running comment frozen ≥15min, l.137 firewall tested), hero TOP-fill "Community Top"; 5 crons + config rows. | `fbae2af`…`7ba31b0` | +46 tests (516) |
 | 2026-09-06 | ✅ **P5-11 persona comment queue** — regen (cap 3, supersede, waning handoff), approve/publish (full M6 fan-out, INV-6 persona-only counters + rank exclusion, INV-9 staggered real timestamps, INV-5 + inactive-persona boundaries fail-closed at the operator edge, CAP-570 append), reject (terminal), schedule + 5m sweeper (fail-closed hold on paused/retired — OQ3). Manual draft-edit NOT built (OQ, flagged). /admin/personas/queue board. | `05e8426` | +11 tests |
