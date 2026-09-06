@@ -13,7 +13,7 @@ Discussion engine (MIN+MAX), profiles/settings, AI personas. Catalog: `docs/03-s
 | P5-03 | Comment reads + reactions + saves + signals + read-state | P5-01, P5-02, P4-13, P2-03, P5-05 | ✅ 2026-09-06 `e2e841f` |
 | P5-04 | M6 rank recompute + decay + inference tick | P5-01, P1-04 | ✅ 2026-09-06 `d33c4b5` |
 | P5-05 | M7 profile schema + /setup + interests + activityLedger | P1-01a/b, P5-02, P1-08 | ✅ 2026-09-06 `a6e2ee3` |
-| P5-06 | /settings/profile writes + erasure + badges | P5-05, P5-04, P1-06 | ⬜ |
+| P5-06 | /settings/profile writes + erasure + badges | P5-05, P5-04, P1-06 | ✅ 2026-09-06 `ab49e67` |
 | P5-07 | /users/[handle] base tabs + handle reserve | P5-05, P4-05, P2-01/02 | ⬜ |
 | P5-08 | M8 persona spine schema + generation/evaluation chain | P4-01, P5-01, P1-04, P1-05 | ⬜ |
 | P5-09 | Persona public surfaces: /personas + profile | P5-08, P2-03, P5-02 | ⬜ |
