@@ -14,9 +14,8 @@
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P4 exit-gate E2E** — needs **G3 `GLM_API_KEY`** + **G4 `MODERATION_CLASSIFIER_API_KEY`** on the deployment (G1 executed, G2/G5 closed). Full pipeline: register source → poll → extract → cluster → forge → qualify → confirm claims → approve → inject → schedule → publish (CAP-046 re-run + CAP-057 cap) → `/discussions/[slug]` renders all 8 types, noindex.
-2. ⬜ Founder browser sign-in check on `/admin` (P2-AUTH-CUTOVER condition 2 — founder-only).
-3. ⬜ Then: **Phase 5 — People** (P5-01 first; G6 Twilio before P5-02).
+1. ⏸ **P4 exit-gate E2E** — **founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06, set later)** — the E2E runs when keys land. Full pipeline: register source → poll → extract → cluster → forge → qualify → confirm claims → approve → inject → schedule → publish (CAP-046 re-run + CAP-057 cap) → `/discussions/[slug]` renders all 8 types, noindex.
+2. 🔜 **Phase 5 — People build underway** (P5-01 first, then P5-05 early; G6 Twilio needed before P5-02's mobile-verify write path — flag when reached).
 
 ## Log (newest first)
 

@@ -32,8 +32,8 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 |---|---|---|---|
 | G1 | Founder bootstrap: create `roleAssignments` admin row + verify ([docs/FOUNDER-BOOTSTRAP.md](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/docs/FOUNDER-BOOTSTRAP.md)) | auth cutover, testing any `/admin` surface incl. editorial console | 🔶 **row granted + verified via CLI (2026-09-05, CAP-007 grantFounder)** — founder browser sign-in check remains |
 | G2 | `pnpm add @convex-dev/rate-limiter` + wire into mutation ctx ([DEV-HANDOFF #3](https://github.com/contactcreateconomy/CE-MVP/blob/001-phase4/docs/DEV-HANDOFF.md)) | rate-limit enforcement (CAP-020 keys exist but don't bind) | ✅ **closed 2026-09-05** — v0.3.2 installed + wired in P4 Step 0; CAP-015 email gate enforced live |
-| G3 | `MODERATION_CLASSIFIER_API_KEY` (H-SAFE classifier) | **entire content pipeline** once forge is live (fail-closed hold) | ⛔ **the remaining pipeline blocker** — set before P4 E2E exit-gate run |
-| G4 | `GLM_API_KEY` (+ optional `GLM_API_BASE`/`GLM_MODEL`) | claims.extract + soft scores + forge drafting (all fail closed) | ⛔ **the remaining pipeline blocker** — set before P4 E2E exit-gate run |
+| G3 | `MODERATION_CLASSIFIER_API_KEY` (H-SAFE classifier) | **entire content pipeline** once forge is live (fail-closed hold) | ⏸ **founder deferred 2026-09-06** — build continues; P4 E2E runs when keys land |
+| G4 | `GLM_API_KEY` (+ optional `GLM_API_BASE`/`GLM_MODEL`) | claims.extract + soft scores + forge drafting (all fail closed) | ⏸ **founder deferred 2026-09-06** — build continues; P4 E2E runs when keys land |
 | G5 | **A10 evidence/diff panel founder sign-off** (wave-4-editorial NEEDS HUMAN REVIEW; interaction defined by DECISIONS-LOCKED #10 two-pane) | final polish of editorial console UI (P4-09 built core; P4-10 decision surfaces) | ✅ **closed 2026-09-05** — founder approved proceeding with A10 **v1** at P4-10 |
 | G6 | Twilio Verify (package + `TWILIO_*` env) | P5-02 comment eligibility (CAP-141 mobile verify) | ⬜ at P5 start |
 | G7 | PostHog (`posthog-js` + keys) | P7T-13 CMP consent gate | ⬜ at P7 |
@@ -52,6 +52,6 @@ The build is organized as **132 slices across 7 phases**, defined in [`docs/03-s
 
 ## What's next, concretely
 
-1. Set **G3 + G4** keys on the deployment (`npx convex env set …`) → run the **P4 exit-gate E2E** (full pipeline: source → … → publish → `/discussions/[slug]` renders all 8 types, noindex).
-2. Founder browser sign-in check on `/admin` (P2-AUTH-CUTOVER condition 2).
-3. Start **Phase 5 — People** (P5-01 first; G6 Twilio before P5-02). Persona fences deferred from P4 land at P5-08/09 (CAP-048 regen, CAP-047/051 fan-out).
+1. **Phase 5 build underway** (P5-01 → P5-05 early → P5-02 … per the Phase-5 page). G6 Twilio before P5-02's mobile-verify write path — flag when reached.
+2. When **G3 + G4** keys land (founder-deferred 2026-09-06): run the **P4 exit-gate E2E** (full pipeline: source → … → publish → `/discussions/[slug]` renders all 8 types, noindex), then the P5 exit-gate E2E.
+3. Founder browser sign-in check on `/admin` (P2-AUTH-CUTOVER condition 2). Persona fences deferred from P4 land at P5-08/09 (CAP-048 regen, CAP-047/051 fan-out).
