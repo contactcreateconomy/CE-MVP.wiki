@@ -1,6 +1,6 @@
 # Phase 5 — People
 
-Discussion engine (MIN+MAX), profiles/settings, AI personas. Catalog: `docs/03-slices/SLICE-CATALOG-PHASE5.md`.
+Discussion engine (MIN+MAX), profiles/settings, AI personas. Catalog: `docs/03-slices/SLICE-CATALOG-PHASE5.md`. **Work branch: `002-phase5`.**
 
 **Exit gate (quoted):** *"persona comment passes review queue; comment gate enforces verify+consent."* Concretely: persona draft survives hard-kill → operator approves → comment publishes AI-badged, rank-excluded; member comment passes email+mobile-verify + consent with no profile gate; genome edit invalidates compiled prompt same-transaction.
 
@@ -8,7 +8,7 @@ Discussion engine (MIN+MAX), profiles/settings, AI personas. Catalog: `docs/03-s
 
 | Slice | Title | Depends on | Status |
 |---|---|---|---|
-| P5-01 | M6 discussion spine schema (comments, reactions/saves/signals, scores, read states) | P4-01, P4-13, P1-03 | ⬜ |
+| P5-01 | M6 discussion spine schema (comments, reactions/saves/signals, scores, read states) | P4-01, P4-13, P1-03 | ✅ 2026-09-06 `75f43a0` |
 | P5-02 | comments.create + eligibility gates + moderation pass | P5-01, P4-13, P4-15, P2-03, P1-03, P4-02 | ⬜ |
 | P5-03 | Comment reads + reactions + saves + signals + read-state | P5-01, P5-02, P4-13, P2-03, P5-05 | ⬜ |
 | P5-04 | M6 rank recompute + decay + inference tick | P5-01, P1-04 | ⬜ |

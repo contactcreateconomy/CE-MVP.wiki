@@ -7,7 +7,7 @@
 
 **Phases**
 - [[Phase 4 — Content Core]] *(code complete)*
-- [[Phase 5 — People]]
+- 🔨 [[Phase 5 — People]] *(P5-01 done, 11 to go)*
 - [[Phase 6 — Distribution & Money]]
 - [[Phase 7 — AdminCore]]
 - [[Phase 7 — Economy & Trust]]

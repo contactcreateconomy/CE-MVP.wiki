@@ -6,21 +6,23 @@
 
 | | |
 |---|---|
-| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · **P4 code complete (P4-01…15)** |
-| **Remaining** | P4: E2E only · P5: 12 · P6: 18 · P7: 58 → **88 slices** |
+| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4 code complete (P4-01…15) · **P5 started (P5-01)** |
+| **Remaining** | P4: E2E only (keys deferred) · P5: 11 · P6: 18 · P7: 58 → **87 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
-| **Branch** | `001-phase4` (PR target: `001-default`) |
-| **Last commit** | `05e448b` — AGENTS.md post-P4 status refresh (2026-09-05) |
+| **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
+| **Last commit** | `75f43a0` — P5-01 M6 discussion spine schema (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. ⏸ **P4 exit-gate E2E** — **founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06, set later)** — the E2E runs when keys land. Full pipeline: register source → poll → extract → cluster → forge → qualify → confirm claims → approve → inject → schedule → publish (CAP-046 re-run + CAP-057 cap) → `/discussions/[slug]` renders all 8 types, noindex.
-2. 🔜 **Phase 5 — People build underway** (P5-01 first, then P5-05 early; G6 Twilio needed before P5-02's mobile-verify write path — flag when reached).
+1. 🔜 **P5-05 M7 profile schema + /setup + activityLedger helper** (unblocks P5-02/03/06/07 wiring).
+2. 🔜 **P5-02 comments.create + eligibility gates** (after P5-05 schema; **G6 Twilio needed for the mobile-verify write path — flag when reached**).
+3. ⏸ **P4 exit-gate E2E** — founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06); runs when keys land.
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P5-01 M6 discussion spine schema** — 9 tables (comments w/ INV-1 depth + tombstone, commentReactions DEC-M6-REACTIONS + private reason, commentSaves, commentContextSignals, commentScores + indexed dirty-flag queue, threadStats INV-6, threadReadStates, userReadingProgress, threadPluginConfig) + sort-mode indexes; postHelps.acceptedCommentId tightened to comments FK (CAP-122 representable). commentRankSnapshots + MAX tables deferred-with-flag (Phase-7 owners). Branch moved to `002-phase5`. | `75f43a0` | +9 tests (324) |
 | 2026-09-05 | **Branch renamed `001-default` → `001-phase4` + AGENTS.md post-P4 status refresh** — status snapshot now records: Phases 1–4 code-complete, 315 tests, live dev deployment active, G1 executed; blocked list narrowed to GLM + classifier keys; Turbopack-restart and `convex run` colon-form gotchas documented. | `05e448b` | PR target stays `001-default` |
 | 2026-09-05 | **`/admin` crash fixed for signed-out visitors** — two layers: `getWidgetCatalog` now degrades to `[]` for anonymous/non-staff (Convex `useQuery` rethrows — `?? []` can't catch), and the admin layout gates on `useConvexAuth` (loading spinner → sign-in prompt → empty-catalog state) with hooks kept in rules-of-hooks order. Root cause also included a stale Turbopack dev-server graph (restart fixed). | `6ca5590` | verified live: /admin → 200, 315/315 tests, lint 0 |
 | 2026-09-05 | **G1 founder bootstrap executed** — CAP-007 grantFounder built + run (administrator/global/active for the founder; idempotent + email-guard verified live); assertAdminPermission confirmed roleAssignments-only; SETUP.md rollback documented. Founder browser sign-in check remains (P2-AUTH-CUTOVER condition 2). | `c8e052f` | — |
