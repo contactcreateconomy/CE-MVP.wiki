@@ -17,8 +17,8 @@ Feed system, search, resource store, seller storefront + affiliate. Catalog: `do
 | P6-07 | /resources library + acquire/quota + ledger call-site | P6-06, P5-05, P2-03, P1-05 | ✅ 2026-09-06 `391b8e2` |
 | P6-08 | /resources/[slug]/view sandboxed PDF (INV-6) | P6-06/07, P1-05 | ✅ 2026-09-06 `33df595` |
 | P6-09 | /contribute (dormant + gated full spec) | P6-06, P3-06, P1-05 | ✅ 2026-09-06 `33df595` |
-| P6-10 | /admin/resources review pipeline + forge | P6-06/09, P3-01/04/05, P4-07/09, P1-06 | ⬜ |
-| P6-11 | /admin/resources publish/lifecycle/takedown/kill-gate | P6-10, P3-01, P1-03 | ⬜ |
+| P6-10 | /admin/resources review pipeline + forge | P6-06/09, P3-01/04/05, P4-07/09, P1-06 | ✅ 2026-09-06 `949af31` |
+| P6-11 | /admin/resources publish/lifecycle/takedown/kill-gate | P6-10, P3-01, P1-03 | ✅ 2026-09-06 `949af31` |
 | P6-12 | M11 storefront schema + auto-create + seeders | P1-01a, P2-02, P4-04, P5-01 | ✅ 2026-09-06 `a9d6900` |
 | P6-13 | /sell/apply eligibility + application | P6-12, P5-05/06, P1-06 | ⬜ |
 | P6-14 | /admin/store validation (request → inspect → lock) | P6-12/13, P3-01/04/05, P1-10, P1-06 | ⬜ |
