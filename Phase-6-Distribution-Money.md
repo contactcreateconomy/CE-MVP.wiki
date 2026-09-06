@@ -9,7 +9,7 @@ Feed system, search, resource store, seller storefront + affiliate. Catalog: `do
 | Slice | Title | Depends on | Status |
 |---|---|---|---|
 | P6-01 | M9 distribution schema | P4-01, P5-01 | ✅ 2026-09-06 `fbae2af` |
-| P6-02 | M9 system writers: crons + projections + hero | P6-01, P1-04, P5-04, P4-08 | ⬜ |
+| P6-02 | M9 system writers: crons + projections + hero | P6-01, P1-04, P5-04, P4-08 | ✅ 2026-09-06 `7ba31b0` |
 | P6-03 | /feed + / (authed): four sorts, session controls | P6-01/02, P2-06, P5-03, P4-13 (consume `posts.listByType`) | ⬜ |
 | P6-04 | /admin/curation: hero/featured/emergency-pull | P6-01, P3-01/03/04/06, P1-06 | ⬜ |
 | P6-05 | /search keyword | P4-01/04, P1-01a, P1-07 | ⬜ |

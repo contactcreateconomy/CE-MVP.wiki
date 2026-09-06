@@ -10,11 +10,11 @@
 | **Remaining** | P4: E2E only (keys deferred) · P5: 8 · P6: 18 · P7: 58 → **84 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
-| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4 code complete · **P5 code complete (P5-01…12)** |
-| **Remaining** | P4/P5: E2Es only (keys deferred) · P6: 18 · P7: 58 → **76 slices** |
+| **Done** | P1–P5 code complete · **P6: 4/18 (schema tracks 01/06/12 + writers 02)** |
+| **Remaining** | P4/P5: E2Es only (keys deferred) · P6: 14 · P7: 58 → **72 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P4 in `001-phase4`; PR target: `001-default`) |
-| **Last commit** | `6868ed0` — P5-12 genome back-door + same-tx invalidation (2026-09-06) |
+| **Last commit** | `7ba31b0` — P6-02 M9 System writers (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
@@ -25,6 +25,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P6-01/06/12 schema tracks + P6-02 M9 writers** — M9 (11 tables: scores/buckets/exploration/hero×2/vibing×3/cards/podium/feedSessions), M10 (12 tables: resources pipeline, no dmcaNotices), M11 (14 tables + distributions; storefrontLinks validationState-only F-01 guard); CAP-565 Distribution at bootstrap; CAP-571 platform-curated store (reserved isStaff identity, locked fixture links — seeded live); CAP-572 subIdRegistry (amazon not-permitted — seeded live); M9 writers: distribution rank recompute (leased dirty-queue, Bayesian top), exploration (exposure-deficit, INV-4), vibing (human-only, ≥3+≥2, cooldown), cards (neutral fallback, human-Best running comment frozen ≥15min, l.137 firewall tested), hero TOP-fill "Community Top"; 5 crons + config rows. | `fbae2af`…`7ba31b0` | +46 tests (516) |
 | 2026-09-06 | ✅ **P5-11 persona comment queue** — regen (cap 3, supersede, waning handoff), approve/publish (full M6 fan-out, INV-6 persona-only counters + rank exclusion, INV-9 staggered real timestamps, INV-5 + inactive-persona boundaries fail-closed at the operator edge, CAP-570 append), reject (terminal), schedule + 5m sweeper (fail-closed hold on paused/retired — OQ3). Manual draft-edit NOT built (OQ, flagged). /admin/personas/queue board. | `05e8426` | +11 tests |
 | 2026-09-06 | ✅ **P5-12 genome back-door** — CAP-547 invalidation INSIDE every edit/rollback transaction (instance + template-wide conservative scope; never scheduled); e2e-shaped test: edit ⇒ discard ⇒ refuse-or-recompile, **stale prompt never observable**; CAP-178 versioned-forward edits w/ CAP-548 previewFixtureRef; CAP-546 rollback = forward-write + NEW event; preview = deterministic compile of draft params. /admin/personas/genome (no nav item). **PHASE 5 CODE COMPLETE — 12/12.** | `6868ed0` | +13 tests (470) · coverage 572/572 |
 | 2026-09-06 | ✅ **P5-10 persona lifecycle console + crons** — seven writeAudited mutations (birth w/ compiled prompt + INV-7 1/day, activate trial 7d+≤3 flagged defaults, pause admits Moderator/resume, wane System+operator, retire INV-7 graceful, reviveConfirm threshold + tally snapshot + re-QA recompile); population.recommend daily + drift.check weekly (outputs only — zero persona writes; no auto status change); /admin/personas console; thresholds registry-keyed. | `c1b947d` | +11 tests (446) |
