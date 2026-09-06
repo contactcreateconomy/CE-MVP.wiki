@@ -21,7 +21,7 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 
 | # | Decision | Recommendation on file | Impact |
 |---|---|---|---|
-| B1 | **Member-post publish flow**: canonical member posts land `lifecycleStatus=ready`; every read filters `published` → member posts never surface. Who flips ready→published? | **Auto-publish at create when the classifier passes** (published + moderationStatus=passed same-tx; hold/draft + moderation case otherwise). ~5-line change, folds into the next slice. | Without a decision, member posts stay invisible even after keys land. |
+| B1 | **Member-post publish flow** ~~: canonical member posts land `lifecycleStatus=ready`…~~ | **RESOLVED 2026-09-06 (founder, per recommendation): auto-publish at create when the classifier passes** (published + passed + publishedAt same-tx; hold stays ready + case). Shipped in `e2e841f`. | ✅ closed |
 | B2 | **/new-post composer cutover**: still writes legacy tables (strangler). Canonical gates (CAP-140/152/153/154) + F-34's →/setup redirect have no UI until cutover. | Cut over during P5-03 or P6 feed work. | Legacy tables are disposable demo data; the real composer must move eventually. |
 | B3 | **A8 tiered-ladder visual sign-off** (design open item) | — | Blocks the ladder surface polish (Phase 7). |
 | B4 | **A2 admin charts have no spec** | Founder must specify before admin analytics is built (Phase 7) | Flag-before-building rule. |

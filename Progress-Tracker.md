@@ -10,18 +10,19 @@
 | **Remaining** | P4: E2E only (keys deferred) · P5: 8 · P6: 18 · P7: 58 → **84 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
-| **Last commit** | `d33c4b5` — P5-04 rank/decay/inference crons (2026-09-06) |
+| **Last commit** | `e2e841f` — P5-03 reads/reactions/thread UI + B1 auto-publish (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P5-03 comment reads + reactions + saves + read-state** (deps ✅ — CAP-123…139; six sort modes, hot-window realtime, thread UI on /discussions/[slug]).
-2. 🔜 **P5-06 /settings/profile writes + erasure + badges** (deps ✅ — P5-05/04).
-3. ⏸ **P4 exit-gate E2E** — founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06); runs when keys land. **G6 Twilio env** (`TWILIO_ACCOUNT_SID`/`AUTH_TOKEN`/`VERIFY_SERVICE_SID`) activates CAP-551 mobile verify — code live, fail-closed until set.
+1. 🔜 **P5-06 /settings/profile writes + erasure + badges** (deps ✅ — CAP-143/146/147/149/150/151/157/549/552).
+2. 🔜 **P5-07 /users/[handle] base tabs + handle reserve** (after P5-06 badges render).
+3. ⏸ **P4 exit-gate E2E** — founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06); runs when keys land. **G6 Twilio env** activates CAP-551 mobile verify — code live, fail-closed until set.
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P5-03 comment reads + reactions + thread UI** — six sorts w/ cursor-freeze (top=engagement blend + qa accepted-pin — flagged interpretations), persona INV-6 exclusion, fail-closed display, CAP-124 getThread (overlay + MAX-empty), valuable/negative (never-lowers-Best, PRIVATE reasons, routing), saves, signals, read-state (+progress first-read), CAP-570 upvote_given/save_added, **CanonicalThread live on /discussions/[slug]** (P4-13 placeholder retired). **B1 RESOLVED (founder, per recommendation): member posts auto-publish on classifier pass** — struck in Founder-Review-Queue. | `e2e841f` | +19 tests (383) |
 | 2026-09-06 | ✅ **P5-04 rank/decay/inference crons** — CAP-129 clear-first leased batches (overlap-idempotent), Bayesian bestScore (one numerator, trust-weighted, category-prior v1 = global — flagged), CAP-130 liveScore-only decay tick, CAP-145 inference batch (≥3 events/≥2 day-proxy sessions — flagged, prohibited-list fail-closed, manifest provenance, supersede-not-mutate). DECISIONS-LOCKED #11: rank.* config rows tagged calibration_pending.v1. Crons live (1m recompute — 3s unattainable on Convex, flagged; 5m decay; daily inference) + jobCatalog rows. | `d33c4b5` | +10 tests (364) |
 | 2026-09-06 | ✅ **P5-02 comments + eligibility + composer gates** — CAP-141 comment path (email+mobile+standing, NO profile gate), CAP-140 post path (draft-preserve + missing decisions + append-only events), comments.create/edit/softDelete (INV-1/INV-2, CAP-321 auto-gate fail-closed on G4-deferred classifier, postHelps same-tx clear, CAP-570 Journal appends, rawEvents seeded), composer gates CAP-152 (10/h flagged default) /153/154 + moderationCases, **CAP-551 Twilio Verify live but fail-closed on G6 env**. Fences: F-34 redirect at composer cutover; near-dup/nonsense mechanics unnamed; user posts stay `ready` (surfacing = P6 feed). | `1f1d90b` | +15 tests (354) |
 | 2026-09-06 | ✅ **P5-05 M7 profile + /setup + activityLedger** — 10 tables (profiles/attrs/interests/inferences/social/consent/taxonomy/completion/eligibility/activityLedger); CAP-570 `activity.append` same-mutation helper (fail-closed on untagged meta — public-Journey PII guard); `profile.upsertBasic` six-item set, `interests.select/remove`, `profile.consentRecord` (ON/OFF/ON/ON defaults); /setup screen; interestTaxonomy registry-derived seeder (8 post-types + 5 topics, live-seeded). CAP-551 OTP fenced on G6 Twilio. Fences: OQ1 auto-fill best-effort, OQ3 rules-version pinned constants, OQ7 no re-lock on last-interest removal, trustHistory→Phase 7. | `a6e2ee3` | +15 tests (339) |
