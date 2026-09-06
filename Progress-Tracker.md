@@ -6,25 +6,24 @@
 
 | | |
 |---|---|
-| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4 code complete (P4-01…15) · **P5: 01/02/04/05 done (4/12)** |
-| **Remaining** | P4: E2E only (keys deferred) · P5: 8 · P6: 18 · P7: 58 → **84 slices** |
+| **Done** | **P1–P6 code complete** (P1 11/11 · P2 8/8 · P3 11/11 · P4 15/15 · P5 12/12 · P6 18/18) |
+| **Remaining** | P4/P5: exit-gate E2Es only (founder keys deferred) · **P7: 58 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
-| **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
-| **Done** | P1–P5 code complete · **P6: 14/18 (01–14)** |
-| **Remaining** | P4/P5: E2Es only (keys deferred) · P6: 4 · P7: 58 → **62 slices** |
-| **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
-| **Branch** | `002-phase5` (P4 in `001-phase4`; PR target: `001-default`) |
-| **Last commit** | `70af875` — P6-14 store validation pipeline / THE LOCK (2026-09-06) |
+| **Branch** | `002-phase5` (P4 in `001-phase4`, P5+P6 here; PR target: `001-default`) |
+| **Last commit** | `c7b38d1` — P6-18 public storefront + settlement (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **Phase 6 — Distribution + Money** (P6-01 feed canonical first; read `SLICE-CATALOG-PHASE6.md` before starting). The /new-post composer cutover (Founder-Queue B2) rides the P6 feed work.
+1. 🔜 **Phase 7 — Admin/Core + Trust + Economy + Growth + Ops** (58 slices; read the five `SLICE-CATALOG-PHASE7*.md` files before starting; `apps/forum` owns all routes per 00-TOPOLOGY). The wave-4-editorial screen stays NEEDS HUMAN REVIEW before its slice.
 2. ⏸ **P4 + P5 exit-gate E2Es** — blocked on founder-deferred keys: **G3 GLM** + **G4 classifier** (persona generation + auto-pass + pipeline) + **G6 Twilio env** (member-comment verify). One sitting sets all three; both E2Es run the same session.
+3. ⏸ **B2 — /new-post composer cutover** to canonical `posts.createPost` (legacy forum mutation today). CAP-244's `posts`/`postAffiliateLinks` writes + the ≤50% commercial-density gate ride this.
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P6-18 public storefront + product detail + settlement — PHASE 6 CODE COMPLETE (18/18)** — Group B lifecycle renders (paused/suspended-closed notices quoted; pre-activation not-found), platform-curated label, wishlist ZERO-Signal toggle; product detail live reference with BUY→/go only when locked, Amazon standard /go + interim-tier copy slot, CAP-255 conflicted label via toolRatings→reviewConflicts; CAP-560 shadow post now links `storefrontProducts.shadowPostId` (schema field added per register); CAP-561 hide-for-review on the shared queue (never delete); CAP-244 composer block (≤5 own approved, `[[product:<id>]]` token, posts/postAffiliateLinks writes ride B2); 4 settlement crons (clickSettle raw→qualified; salesReconcile postback/subid only, Amazon excluded; analyticsRollup k≥5; conflictDetect same-device≠confirmed). Exit-gate both-branch /go matrix test-covered. | `c7b38d1` | +19 tests (643) |
+| 2026-09-06 | ✅ **P6-15/16/17 enforcement + /sell + /go money gate** — enforcement set (pause/breaker N-M config-keyed/domain-block/strike/complaint→shared cases/emergency pull/badge revoke public-notice/revocation notify public+consented-only) + hourly crons; /sell activate gate ≥1 approved product, submit/edit (links pending), k<5 analytics suppression, CAP-525 self-report two-field write weight 17 in open band; **/go: gate re-reads approved_locked at-route on BOTH branches (in-app CAP-248 + off-platform CAP-249 independently), subid dictionary fail-close, dead_link ≠ gate_fail ≠ proceed, off-platform NEVER auto-redirects, recordClick re-reads authoritatively (logging fail → logging_failed_blocked), qualification never verified.** | `94602b4` | +20 tests (624) |
 | 2026-09-06 | ✅ **P6-13 /sell/apply + P6-14 store validation** — the quoted eligibility formula server-side (4 explicit reject classes; tier floor config-keyed t1 flagged), four required attestations + data-honesty stamp (Wave-7 page content not invented). decideRequest → setup; node-split inspection (safeFetch actions + V8 writers; probe fail → needs_human); **approveProduct = THE LOCK** (approved_locked + lockedAt, passing-inspection gate, write-to-locked THROWS — tested; no status field, F-01); 8-reason reject enum (INV-11); drift → under_review; /admin/store console. | `8a6fc1b`, `70af875` | +15 tests (604) |
 | 2026-09-06 | ✅ **P6-10/11 admin resources** — rights/content lanes (INV-11 distinct reasons), forge (INV-4 one→many gate + rights_verified unlock), artifact.validatePdf (quoted 7-finding reject list, fail-closed on empty report), weights (Σ≤1.0 + duplicates=0, atomic); publish (exactly-one isCurrent), drip schedule, 4 lifecycle writes (legal-review Moderator-only), takedown (legalIntake disposition, never dmcaNotices, ≠ erasure) + cascade BFS ≤5 (new by_reference index), kill-gate cron (evaluations only), Administrator-only kill-switch; /admin/resources console. **M10 TRACK COMPLETE.** | `949af31` | +13 tests (587) |
 | 2026-09-06 | ✅ **P6-07/08/09 resources track** — acquire w/ user-local DEC-S19 quota keys (pure-tested incl. Sunday edge) + lazy in-txn ledger reset + CAP-570 same-mutation append; download never burns quota + CAP-216 first-download-only settlement cron (no Signal math); tagInPost join; library UI (CAP-229 attribution). Viewer: clean-bucket-only URL, sandboxed iframe, view-event-only (INV-6 cross-tests), fenced teaser, flag-off disabled. /contribute: E3 reachable-disabled (server-reject), sequential ack→submit, quarantine + rightsBasis-required, CAP-204 fail-closed scan coordinator, CAP-227 non-value-bearing erasure. | `391b8e2`, `33df595` | +27 tests (574) |
