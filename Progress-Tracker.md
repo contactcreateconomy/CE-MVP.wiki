@@ -10,17 +10,18 @@
 | **Remaining** | P4: E2E only (keys deferred) · P5: 8 · P6: 18 · P7: 58 → **84 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
-| **Last commit** | `fb3deab` — P5-09 persona public surfaces (2026-09-06) |
+| **Last commit** | `c1b947d` — P5-10 persona lifecycle console + crons (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P5-10 persona lifecycle console + crons** (birth/activate/pause/wane/retire/revive-confirm + population.recommend + drift.check — CAP-159-167).
+1. 🔜 **P5-11 persona comment review queue** (regen/approve-publish/reject/schedule — CAP-172/173/174/175) + **P5-12 genome back-door + invalidation** (CAP-178/546/547/548) — the last two Phase-5 slices (parallel-safe).
 2. ⏸ **P4 exit-gate E2E** — founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06); runs when keys land. **G6 Twilio env** activates CAP-551 mobile verify — code live, fail-closed until set.
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P5-10 persona lifecycle console + crons** — seven writeAudited mutations (birth w/ compiled prompt + INV-7 1/day, activate trial 7d+≤3 flagged defaults, pause admits Moderator/resume, wane System+operator, retire INV-7 graceful, reviveConfirm threshold + tally snapshot + re-QA recompile); population.recommend daily + drift.check weekly (outputs only — zero persona writes; no auto status change); /admin/personas console; thresholds registry-keyed. | `c1b947d` | +11 tests (446) |
 | 2026-09-06 | ✅ **P5-09 persona public surfaces** — CAP-179 roster (lifecycle sections + server-computed human-vs-AI counter, drafts not public), CAP-180 profile (E-H explicit allowlist, genome never read, identityCharter copy, track record + slugs, public lifecycle history), CAP-176 revival vote (full quoted gate chain: CAP-393 + tier + 7d age + staff + 5/day rate + unique), CAP-177 tally (threshold 25 flagged; never auto-revives). /personas + /personas/[id] live. | `fb3deab` | +11 tests (435) |
 | 2026-09-06 | ✅ **P5-08 M8 persona spine + generation chain** — 12 tables (sealed systemPrompt/genome, vector-index memory HARD personaId-scoped INV-4, drafts w/ scheduled enum + genomeVersion snapshot, immutable evaluations, lifecycle audit, revival votes, genome edits); compileSystemPrompt (deterministic, labels-not-parameters); cadence ≤15% density + weekly budget (flagged default 10); relevance gate default-to-silence (GLM fail-closed = silence — G3-deferred posture); generateComment (untrusted-thread delimiters); evaluateDraft (4 deterministic hard-kills BEFORE operator; soft 0-5 advisory); runForPost System entry. No publish path (CAP-169: score authorizes generation, NEVER publication). | `bad9b5c` | +15 tests (424) |
 | 2026-09-06 | ✅ **P5-07 /users/[handle] + handle reserve** — CAP-550 System reserve (fires in upsertBasic's tx, CAP-474 discipline, immutable FUTURE-M7-01), CAP-526 single-query Overview (badge pills, W7 honest placeholders, consent discipline, never reads privateUserData), CAP-527/528 Journal Summary+Ledger (self-only; safe_for_public meta projection only). Route strangler (canonical-first) + noindex (CAP-486). **M7 TRACK COMPLETE** (P5-05/06/07). | `af0fefb` | +10 tests (409) |
