@@ -1,0 +1,69 @@
+# Founder Review Queue
+
+**Everything that needs founder action, decision, or final-validation review — consolidated across all phases.** Created 2026-09-06. Items are grouped by when they matter. Nothing here silently blocks the build; each is flagged in the owning commit + CHANGELOG too.
+
+---
+
+## A. Founder actions that unblock validation (do in one sitting, ~30 min)
+
+| # | Item | What it unblocks | Status |
+|---|---|---|---|
+| A1 | **G6 Twilio env**: `TWILIO_ACCOUNT_SID` + `TWILIO_AUTH_TOKEN` + `TWILIO_VERIFY_SERVICE_SID` (`npx convex env set …`) | Mobile verify (CAP-551) → **every member write path becomes testable live** (comments, reactions, posting). Code is live + fail-closed until set. | ⏸ deferred with G3/G4 |
+| A2 | **G4 classifier**: `MODERATION_CLASSIFIER_API_KEY` (+ endpoint) | Auto-pass of clean member content (today every comment/post lands `pending` — held, by design). P4 + P5 exit-gate E2Es. | ⏸ deferred 2026-09-06 |
+| A3 | **G3 GLM**: `GLM_API_KEY` (+ optional base/model) | claims.extract, forge drafting, qualify soft scores. P4 pipeline E2E. | ⏸ deferred 2026-09-06 |
+| A4 | **G1 browser check**: sign in → open `/admin` → confirm it loads | Closes P2-AUTH-CUTOVER condition 2 (the last open condition). | 2 minutes, pending since 2026-09-05 |
+
+After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish → renders all 8 types) and the **P5 exit-gate E2E** (persona comment through queue; member comment through verify+consent gates).
+
+---
+
+## B. Product decisions awaiting founder call
+
+| # | Decision | Recommendation on file | Impact |
+|---|---|---|---|
+| B1 | **Member-post publish flow**: canonical member posts land `lifecycleStatus=ready`; every read filters `published` → member posts never surface. Who flips ready→published? | **Auto-publish at create when the classifier passes** (published + moderationStatus=passed same-tx; hold/draft + moderation case otherwise). ~5-line change, folds into the next slice. | Without a decision, member posts stay invisible even after keys land. |
+| B2 | **/new-post composer cutover**: still writes legacy tables (strangler). Canonical gates (CAP-140/152/153/154) + F-34's →/setup redirect have no UI until cutover. | Cut over during P5-03 or P6 feed work. | Legacy tables are disposable demo data; the real composer must move eventually. |
+| B3 | **A8 tiered-ladder visual sign-off** (design open item) | — | Blocks the ladder surface polish (Phase 7). |
+| B4 | **A2 admin charts have no spec** | Founder must specify before admin analytics is built (Phase 7) | Flag-before-building rule. |
+| B5 | Open product decisions in `docs/06-open-items/OPEN-DECISIONS.md` (E1 BetaBanner, F-34 routing, F-36 waitlist surfaces, F-38 intervention inbox) + FUTURE-* rows | Non-blocking; discuss at final validation | Already tracked in the PRD. |
+
+---
+
+## C. Flagged defaults & deviations — review at final validation
+
+*Each is deliberate, documented in code + CHANGELOG, and reversible via config or a small change.*
+
+**Calibration-class (config-keyed, tagged `calibration_pending.v1` — Readiness Category 8 owns the real pass):**
+1. Rank constants: `rank.best.priorWeight` (5), `rank.best.priorMean` (0.3), `rank.best.minCategorySamples` (10), `rank.live.halfLifeHours` (6).
+2. `member.posts.perHour` = 10/h (CAP-152's N is register-unnamed).
+3. Category-scoped Best prior: v1 uses the global prior for every category (per-category peer scans are the calibration pass).
+4. Rank recompute cadence: register says ~3s; Convex crons floor is 1/min — runs every minute.
+
+**Interpretation-class (contract OQs resolved best-effort, flagged):**
+5. Inference "≥2 sessions" = distinct calendar days (rawEvents carry no authed session id; rule version baked into every row).
+6. Comment-body 10,000-char bound = server input ceiling, not a product rule (body-length product rules are unspecified, contract OQ8).
+7. Classifier-unavailable → `pending` hold; classifier-unsafe → `held` + case (M13 owns disposition; no auto-terminal reject from a flaky classifier).
+8. Display-name auto-fill = member record → email local-part (OQ1).
+9. Rules/age versions pinned `rules.v1`/`coppa.v1` constants (OQ3) — move to config tied to legal-doc versions when lawyer review finalizes.
+10. Removing the last direct interest does NOT re-lock posting (OQ7 unstated → no invented re-lock).
+11. `commentContextSignals.status` literals unnamed in bible → v.string() until CAP-137 (Phase 7).
+12. Commenting on archived (tombstoned) posts is blocked (register-silent; replies preserved, not extendable).
+13. interestTaxonomy tile set = registry-derived (8 post-types + 5 topics); founder curates later via CAP-389 admin-disable.
+
+**Deferred-to-owner-class (Phase 7 picks these up — never silently dropped):**
+14. MAX intelligence tables (threadIntelligenceRuns/Themes/Positions/Questions) — CAP-132/133.
+15. `commentRankSnapshots` (calibration audit) + `trustHistory` (M12 reputation).
+16. Near-dup/nonsense/mention-limit abuse mechanics (CAP-153 class named, mechanics unnamed — build when moderation data justifies).
+17. Persona fences deferred from P4: CAP-048 regen, CAP-047/051 publish fan-out — land in P5-08…12 (still to build).
+
+---
+
+## D. Pre-launch-only gates (never block build)
+
+1. Lawyer review of the 4 legal docs (seeded; verify content) — gates `signup.mode=open` only.
+2. Ranking calibration review (Readiness Category 8) — gates `signup.mode=open` only.
+3. G7 PostHog (P7T-13 CMP), G8 email provider (magic-link in prod), prod push — all tracked in the Roadmap gates table.
+
+---
+
+*When an item is resolved, strike it here and note the resolution; this page is the checklist for the final validation pass.*

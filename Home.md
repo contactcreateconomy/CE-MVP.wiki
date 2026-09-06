@@ -9,6 +9,7 @@ This wiki is the **step-by-step execution tracker** for building Createconomy fr
 | [[Development Roadmap]] | The master plan: phases, order, gates, what's next |
 | [[Working Agreements]] | The protocol every dev session follows (read once, follow always) |
 | [[Progress Tracker]] | Live per-slice status — **updated after every slice** |
+| [[Founder Review Queue]] | Everything needing founder action/decision/final-validation review — the checklist for the final pass |
 
 ## Current status (2026-09-05)
 
