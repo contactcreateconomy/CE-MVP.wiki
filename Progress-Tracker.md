@@ -10,17 +10,23 @@
 | **Remaining** | P4: E2E only (keys deferred) · P5: 8 · P6: 18 · P7: 58 → **84 slices** |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P5 work; `001-phase4` holds P4; PR target: `001-default`) |
-| **Last commit** | `c1b947d` — P5-10 persona lifecycle console + crons (2026-09-06) |
+| **Done** | P1 (11/11) · P2 (8/8) · P3 (11/11) · P4 code complete · **P5 code complete (P5-01…12)** |
+| **Remaining** | P4/P5: E2Es only (keys deferred) · P6: 18 · P7: 58 → **76 slices** |
+| **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
+| **Branch** | `002-phase5` (P4 in `001-phase4`; PR target: `001-default`) |
+| **Last commit** | `6868ed0` — P5-12 genome back-door + same-tx invalidation (2026-09-06) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P5-11 persona comment review queue** (regen/approve-publish/reject/schedule — CAP-172/173/174/175) + **P5-12 genome back-door + invalidation** (CAP-178/546/547/548) — the last two Phase-5 slices (parallel-safe).
-2. ⏸ **P4 exit-gate E2E** — founder deferred G3 `GLM_API_KEY` + G4 `MODERATION_CLASSIFIER_API_KEY` (2026-09-06); runs when keys land. **G6 Twilio env** activates CAP-551 mobile verify — code live, fail-closed until set.
+1. 🔜 **Phase 6 — Distribution + Money** (P6-01 feed canonical first; read `SLICE-CATALOG-PHASE6.md` before starting). The /new-post composer cutover (Founder-Queue B2) rides the P6 feed work.
+2. ⏸ **P4 + P5 exit-gate E2Es** — blocked on founder-deferred keys: **G3 GLM** + **G4 classifier** (persona generation + auto-pass + pipeline) + **G6 Twilio env** (member-comment verify). One sitting sets all three; both E2Es run the same session.
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-06 | ✅ **P5-11 persona comment queue** — regen (cap 3, supersede, waning handoff), approve/publish (full M6 fan-out, INV-6 persona-only counters + rank exclusion, INV-9 staggered real timestamps, INV-5 + inactive-persona boundaries fail-closed at the operator edge, CAP-570 append), reject (terminal), schedule + 5m sweeper (fail-closed hold on paused/retired — OQ3). Manual draft-edit NOT built (OQ, flagged). /admin/personas/queue board. | `05e8426` | +11 tests |
+| 2026-09-06 | ✅ **P5-12 genome back-door** — CAP-547 invalidation INSIDE every edit/rollback transaction (instance + template-wide conservative scope; never scheduled); e2e-shaped test: edit ⇒ discard ⇒ refuse-or-recompile, **stale prompt never observable**; CAP-178 versioned-forward edits w/ CAP-548 previewFixtureRef; CAP-546 rollback = forward-write + NEW event; preview = deterministic compile of draft params. /admin/personas/genome (no nav item). **PHASE 5 CODE COMPLETE — 12/12.** | `6868ed0` | +13 tests (470) · coverage 572/572 |
 | 2026-09-06 | ✅ **P5-10 persona lifecycle console + crons** — seven writeAudited mutations (birth w/ compiled prompt + INV-7 1/day, activate trial 7d+≤3 flagged defaults, pause admits Moderator/resume, wane System+operator, retire INV-7 graceful, reviveConfirm threshold + tally snapshot + re-QA recompile); population.recommend daily + drift.check weekly (outputs only — zero persona writes; no auto status change); /admin/personas console; thresholds registry-keyed. | `c1b947d` | +11 tests (446) |
 | 2026-09-06 | ✅ **P5-09 persona public surfaces** — CAP-179 roster (lifecycle sections + server-computed human-vs-AI counter, drafts not public), CAP-180 profile (E-H explicit allowlist, genome never read, identityCharter copy, track record + slugs, public lifecycle history), CAP-176 revival vote (full quoted gate chain: CAP-393 + tier + 7d age + staff + 5/day rate + unique), CAP-177 tally (threshold 25 flagged; never auto-revives). /personas + /personas/[id] live. | `fb3deab` | +11 tests (435) |
 | 2026-09-06 | ✅ **P5-08 M8 persona spine + generation chain** — 12 tables (sealed systemPrompt/genome, vector-index memory HARD personaId-scoped INV-4, drafts w/ scheduled enum + genomeVersion snapshot, immutable evaluations, lifecycle audit, revival votes, genome edits); compileSystemPrompt (deterministic, labels-not-parameters); cadence ≤15% density + weekly budget (flagged default 10); relevance gate default-to-silence (GLM fail-closed = silence — G3-deferred posture); generateComment (untrusted-thread delimiters); evaluateDraft (4 deterministic hard-kills BEFORE operator; soft 0-5 advisory); runForPost System entry. No publish path (CAP-169: score authorizes generation, NEVER publication). | `bad9b5c` | +15 tests (424) |

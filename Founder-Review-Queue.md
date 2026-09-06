@@ -49,12 +49,13 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 11. `commentContextSignals.status` literals unnamed in bible → v.string() until CAP-137 (Phase 7).
 12. Commenting on archived (tombstoned) posts is blocked (register-silent; replies preserved, not extendable).
 13. interestTaxonomy tile set = registry-derived (8 post-types + 5 topics); founder curates later via CAP-389 admin-disable.
+13a. **(P5)** Persona-engine flagged defaults — `persona.cadence.weeklyBudget` 10, activation trial 7d + ≤3 comments, revival threshold 25 + 5 votes/day rate, drift signal = rejection-rate proxy (style-embedding distance needs the embedding provider), template-scope genome invalidation is conservative-wide (no template→instance lineage field in the bible), persona memory embeddings content-only until the embedding provider lands, soft scores ride the single GLM seam (per-dimension decomposition deferred), `top` comment sort = engagement blend, `/personas/[id]` noindex posture (contract OQ). All registry-keyed or one-line reversible; review at final validation.
 
 **Deferred-to-owner-class (Phase 7 picks these up — never silently dropped):**
 14. MAX intelligence tables (threadIntelligenceRuns/Themes/Positions/Questions) — CAP-132/133.
 15. `commentRankSnapshots` (calibration audit) + `trustHistory` (M12 reputation).
 16. Near-dup/nonsense/mention-limit abuse mechanics (CAP-153 class named, mechanics unnamed — build when moderation data justifies).
-17. Persona fences deferred from P4: CAP-048 regen, CAP-047/051 publish fan-out — land in P5-08…12 (still to build).
+17. ~~Persona fences deferred from P4: CAP-048 regen, CAP-047/051 publish fan-out — land in P5-08…12~~ **RESOLVED 2026-09-06: the full persona track shipped (P5-08…12) — regen (CAP-172 analog of CAP-048), publish fan-out via CAP-173 with INV-6/INV-9, and the CAP-051-class comment fan-out on the M6 rules.**
 
 ---
 

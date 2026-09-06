@@ -11,12 +11,12 @@ This wiki is the **step-by-step execution tracker** for building Createconomy fr
 | [[Progress Tracker]] | Live per-slice status — **updated after every slice** |
 | [[Founder Review Queue]] | Everything needing founder action/decision/final-validation review — the checklist for the final pass |
 
-## Current status (2026-09-05)
+## Current status (2026-09-06)
 
-- **Done:** Phases 1–3 complete · **Phase 4 code-complete** (`P4-01`…`P4-15`) — post system + all 8 typed-post mechanics, tool registry, qualification rulebook, ingestion/claims pipeline, forge, editorial decisions → publish with affiliate injection, affiliate inventory console. 315/315 tests, lint clean, coverage 572/572.
-- **Backend live:** Convex dev deployment `watchful-chameleon-570` (schema + seeds pushed; G1 founder bootstrap executed — administrator row live; G2 rate-limiter wired; `/admin` verified reachable).
-- **Next up:** P4 exit-gate E2E (blocked on **G3 `GLM_API_KEY`** + **G4 `MODERATION_CLASSIFIER_API_KEY`**), founder browser sign-in check, then **Phase 5 — People**. See [[Progress Tracker]].
-- **Work branch:** `001-phase4` (PR target `001-default`).
+- **Done:** Phases 1–4 code-complete · **Phase 5 code-complete (P5-01…12)** — the full discussion engine (six sort modes, reactions/saves/signals, rank/decay/inference jobs), profiles + /setup + settings/erasure + /users/[handle], and the complete AI-persona suite (spine + generation chain with fail-closed GLM posture, public surfaces + revival voting, lifecycle console + population/drift crons, review queue, genome back-door with same-transaction prompt invalidation). 470/470 tests, lint clean, coverage 572/572.
+- **Backend live:** Convex dev deployment `watchful-chameleon-570` (schema + seeds + 16 crons; all functions pushed).
+- **Next up:** **Phase 6 — Distribution + Money** (feed canonical first). The P4 + P5 exit-gate E2Es run when the founder sets the deferred keys (**G3 GLM · G4 classifier · G6 Twilio**).
+- **Work branch:** `002-phase5` (PR target `001-default`).
 
 ## Key links
 

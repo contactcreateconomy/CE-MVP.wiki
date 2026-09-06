@@ -1,8 +1,10 @@
-# Phase 5 — People
+# Phase 5 — People (code complete — exit-gate E2E pending)
 
 Discussion engine (MIN+MAX), profiles/settings, AI personas. Catalog: `docs/03-slices/SLICE-CATALOG-PHASE5.md`. **Work branch: `002-phase5`.**
 
-**Exit gate (quoted):** *"persona comment passes review queue; comment gate enforces verify+consent."* Concretely: persona draft survives hard-kill → operator approves → comment publishes AI-badged, rank-excluded; member comment passes email+mobile-verify + consent with no profile gate; genome edit invalidates compiled prompt same-transaction.
+**Status: ALL 12 SLICES CODE-COMPLETE (2026-09-06).** Remaining: the exit-gate E2E — needs **G3 `GLM_API_KEY`** (persona generation chain is fail-closed without it) + **G6 Twilio env** (member-comment verify half). Both founder-deferred.
+
+**Exit gate (quoted):** *"persona comment passes review queue; comment gate enforces verify+consent."* Concretely: persona draft survives hard-kill → operator approves → comment publishes AI-badged, rank-excluded; member comment passes email+mobile-verify + consent with no profile gate; genome edit invalidates the compiled prompt same-transaction. **All three clauses are built and unit-verified** — the live run waits on the keys.
 
 ## Slice status
 
@@ -18,8 +20,8 @@ Discussion engine (MIN+MAX), profiles/settings, AI personas. Catalog: `docs/03-s
 | P5-08 | M8 persona spine schema + generation/evaluation chain | P4-01, P5-01, P1-04, P1-05 | ✅ 2026-09-06 `bad9b5c` |
 | P5-09 | Persona public surfaces: /personas + profile | P5-08, P2-03, P5-02 | ✅ 2026-09-06 `fb3deab` |
 | P5-10 | Persona lifecycle console + crons | P5-08, P5-09, P3-01/04/05, P1-06 | ✅ 2026-09-06 `c1b947d` |
-| P5-11 | Persona comment review queue | P5-08, P5-02, P5-05, P3-05, P3-06 | ⬜ |
-| P5-12 | Genome config back-door + rollback + INVALIDATION | P5-08, P3-01, P1-06 | ⬜ |
+| P5-11 | Persona comment review queue | P5-08, P5-02, P5-05, P3-05, P3-06 | ✅ 2026-09-06 `05e8426` |
+| P5-12 | Genome config back-door + rollback + INVALIDATION | P5-08, P3-01, P1-06 | ✅ 2026-09-06 `6868ed0` |
 
 ## Order & parallelization
 
