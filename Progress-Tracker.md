@@ -7,14 +7,14 @@
 | | |
 |---|---|
 | **Done** | **P1–P6 code complete** (P1 11/11 · P2 8/8 · P3 11/11 · P4 15/15 · P5 12/12 · P6 18/18) |
-| **Remaining** | P4/P5: exit-gate E2Es only (founder keys deferred) · **P7: 27 slices** (7-ADMINCORE 11 · 7-GROWTH + 7-OPS 16) |
+| **Remaining** | P4/P5: exit-gate E2Es only (founder keys deferred) · **P7: 16 slices** (7-GROWTH + 7-OPS) |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P4 in `001-phase4`, P5+P6 here; PR target: `001-default`) |
-| **Last commit** | `8e50ddc` — P7T-01…13 trust track; 7-TRUST complete (2026-09-10) |
+| **Last commit** | `8de5c64` — P7A-01…11 admin core; 7-ADMINCORE complete (2026-09-10) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **Phase 7 continued — 7-ADMINCORE next** (11 slices: /admin/home compose + interventions + support + wiki + readiness; read `SLICE-CATALOG-PHASE7-ADMINCORE.md`). Then 7-GROWTH → 7-OPS. The wave-4-editorial screen stays NEEDS HUMAN REVIEW. **7-ECON (18/18) + 7-TRUST (13/13) DONE.**
+1. 🔜 **Phase 7 final stretch — 7-GROWTH then 7-OPS** (16 slices; read `SLICE-CATALOG-PHASE7-GROWTH.md` + `SLICE-CATALOG-PHASE7-OPS.md`). **7-ECON (18/18) + 7-TRUST (13/13) + 7-ADMINCORE (11/11) DONE — 42/58.**
 2. ⏸ **P4 + P5 exit-gate E2Es** — blocked on founder-deferred keys: **G3 GLM** + **G4 classifier** (persona generation + auto-pass + pipeline) + **G6 Twilio env** (member-comment verify). One sitting sets all three; both E2Es run the same session.
 3. ⏸ **B2 — /new-post composer cutover** to canonical `posts.createPost` (legacy forum mutation today). CAP-244's `posts`/`postAffiliateLinks` writes + the ≤50% commercial-density gate ride this.
 
@@ -22,6 +22,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-10 | ✅ **P7A-01…11 — 7-ADMINCORE COMPLETE (11/11)** — four widget rows; /admin/home (R-HOME strip order, ≤8 actions, registered deep-links, bounded reads, stale counters "—" never 0); intervention lifecycle (critical-snooze forbidden, audited); counters cron (failure → intervention, unavailable ≠ zero); S0 cover (+15m/+15m/>4h throttle w/ the quoted banner); queue-load 250/400/500 distinct banners; drip/seo/rank-integrity monitors; /admin/support (quota bounds + CAP-432 escalation, canonical timezone.fix, audit-only notes, masked summary); /admin/wiki (sanitized Markdown, "no article yet", no editor); readiness (5-field rows, 8 categories, CAP-510 wired into BOTH setters reading the LATEST row); platformHealth + five more tables; 7 crons. | `8de5c64` | +35 tests (800) |
 | 2026-09-10 | ✅ **P7T-01…13 — 7-TRUST COMPLETE (13/13)** — canonical /notifications (legacy forum read retired; quota + batched writers at the quoted windows; reply-flood brigade hook never drops the reply); /appeal/[actionId] submit under the full CAP-340 gate set (decides nothing); /legal/intake with the DECISIONS-LOCKED #6 DMCA path + counter/grievance/erasure/takedown (clocks stored instants; dmcaNotices/takedownRequests zero writes; no rawEvents); RI public page + ri.evaluate cron (3/12mo, voided reinstates); six trust routes on the one template (pending until founder publish); provenance footers w/ visible AI label on four hosts; F-14 closed (landing CTA → CAP-014); CMP (consentRecords back-filled, strictly_necessary always, deletion outbox for P7O-08, anonymous fenced on CAP-387, overlay in the CAP-025 slot). | `8e50ddc` | +34 tests (765) |
 | 2026-09-10 | ✅ **P7E-01…09 + P7E-10 — the M12 economy engine** — 13-table schema + Founding Season/level bands seeded (thresholds await calibration_pending keys); F-11 backfill live (0 gaps); legitimacy geometric-mean (never surfaced); award pipeline (sealed quoted weights, outcome-only, @80%×legitimacy, qualified-CTA via settled clicks, shadow-damp); settle 85/15 journey-linked; signalSummary (Metrics binds Active per CAP-281); recognition NEVER reads signalLedger + Podium writer behind min-25; Might=√(reach×active), monthly commit no-demotion + tier_unlocked same-mutation; /u/[handle] Metrics tab (opt-out full hide, one-query render, A8 v1 composed); reasonCodes seed + CAP-358/429 version-forward + /admin/config Legal section. 9 engine crons. | `7d88c57` | +50 tests (693) |
 | 2026-09-10 | ✅ **P7E-11…18 — M13 moderation + season engine — 7-ECON COMPLETE (18/18)** — named autoGate on both submit paths (l.239 dedupe kills double-hold); report.submit + thread modal (comment target, 10/24h+30/7d+critical 5/hr); FIRST implementation of CAP-101/103/114/135 (all writeAudited; R-AGG rides P4-05 recompute); /admin/moderation A12 console (CAP-330 order, lease 20/5/60m→triaged, s3 @96h allowlist auto-release, batch 25/five-verbs); sanctions ladder + RI 3/12mo + terminate Admin-only + brigade source-cluster cron + CAP-354 clawback bridge; appeals resolve + SLA escalate-only (CAP-340 stays P7T-04); MAX tables (P5-01 guard flipped) + empty-success runs + typed plugin keys + CAP-137 Best-never-touched; season engine (T-30/T-0/T+1, ×1.50 cap pure-tested, sustained promotion, annual max-1 demotion + 10% holdover, integrity drop, discoverer, store skeleton). 8 track crons. | `e072399` | +38 tests (731) |
