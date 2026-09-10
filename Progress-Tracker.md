@@ -6,22 +6,23 @@
 
 | | |
 |---|---|
-| **Done** | **P1–P7 code complete** (P1 11 · P2 8 · P3 11 · P4 15 · P5 12 · P6 18 · P7 57/58 — CLEANUP gated on B2) |
-| **Remaining** | P7-CLEANUP execution (3 founder decisions pending, Queue §E) · P4/P5 exit-gate E2Es (founder keys G3/G4/G6) |
-| **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
-| **Branch** | `002-phase5` (P4 in `001-phase4`, P5+P6 here; PR target: `001-default`) |
-| **Last commit** | `c4d0156` — P7O-01…09; PHASE 7 CODE COMPLETE 57/58 (2026-09-10) |
+| **Done** | **PLATFORM MVP CODE COMPLETE — all 7 phases, 83/83 slices** (P1 11 · P2 8 · P3 11 · P4 15 · P5 12 · P6 18 · P7 58/58 — CLEANUP shipped) |
+| **Remaining** | Founder-owned only: G3 GLM + G4 classifier keys (P4 exit-gate E2E) · G6 Twilio (P5 exit-gate E2E) · legal copy publish · Readiness Cat-8 calibration · design sign-offs (A8/A2/A13, wave-4-editorial) — see Founder-Review-Queue |
+| **Backend** | live on `watchful-chameleon-570` since 2026-09-05; 00-TRANSITION closed 2026-09-10 (legacy forum* tables dropped live; users backfilled + strict) |
+| **Branch** | `004-phase7` (P4 in `001-phase4`, P5/P6 in `002-phase5`, P7 here; PR target: `001-default`) |
+| **Last commit** | `6d1c832` — P7-CLEANUP; PHASE 7 COMPLETE 58/58 · PLATFORM MVP CODE COMPLETE (2026-09-10) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **P7-CLEANUP (the 58th slice)** — B2 IS DONE (`b903739`, 2026-09-10); the gate is clear. Execution plan + 3 founder decisions documented on **Founder-Review-Queue §E** (campaigns retire-vs-port, legacy settings scope, media-upload canonicalization). Everything else: DONE (57/58).
-2. ⏸ **P4 + P5 exit-gate E2Es** — blocked on founder-deferred keys: **G3 GLM** + **G4 classifier** (persona generation + auto-pass + pipeline) + **G6 Twilio env** (member-comment verify). One sitting sets all three; both E2Es run the same session.
-3. ⏸ **B2 — /new-post composer cutover** to canonical `posts.createPost` (legacy forum mutation today). CAP-244's `posts`/`postAffiliateLinks` writes + the ≤50% commercial-density gate ride this.
+1. ⏸ **P4 + P5 exit-gate E2Es** — blocked on founder-deferred keys: **G3 GLM** + **G4 classifier** (persona generation + auto-pass + pipeline) + **G6 Twilio env** (member-comment verify). One sitting sets all three; both E2Es run the same session.
+2. ⏸ **Founder final-validation pass** — the consolidated checklist is Founder-Review-Queue in full (keys, legal publish, Readiness Cat-8, design sign-offs, pre-launch gates).
+3. ⬜ **Prod push** (`convex:deploy:prod`) — Bucket-1 flag-before-running; only after the founder validation pass.
 
 ## Log (newest first)
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-10 | ✅ **P7-CLEANUP — PHASE 7 COMPLETE (58/58) · PLATFORM MVP CODE COMPLETE** — the §E decisions executed (campaigns retired; /profile+/settings → /settings/profile redirect; media.generateUploadUrl ported). 23 legacy forum* tables + memberships dropped (schema AND live deployment — two-phase push: loose → `seed:backfillCanonicalUsers` 3 users → strict); convex/forum/* deleted; legacy crons + seed scripts removed; all consumers ported or deleted (zero word-boundary legacy refs — tested). users tightened to bible-required (32 fields schema-required; Password profile/store-seed/dev-user insert the full set; tokenIdentifier the one documented exception — auth subject post-dates the row; future OAuth wiring must extend those profile callbacks); roleAssignments required-set asserted; P1-01a deviation block removed. Suite 865/865 (+8), coverage 572/572. **Build-out is finished; everything left is founder-owned.** | `6d1c832` | +8 tests (865) |
 | 2026-09-10 | ✅ **B2 — /new-post composer cutover** (the founder-approved Section-B rec, executed) — the composer submits through the canonical `posts.createPost` (R-GATE/R-TYP/R-URL/INV-2 + autoGate + B1 auto-publish); "qa"→"help" mapping; legacy extras ride extensionData; the Link affordance retired (canonical bodies enforce R-URL). Suite 857/857. **P7-CLEANUP unblocked — plan + decisions on the Review Queue §E.** | `b903739` | — |
 | 2026-09-10 | ✅ **P7O-01…09 — 7-OPS COMPLETE; PHASE 7 CODE COMPLETE (57/58)** — analytics engine (effectiveCountable fold; append-only adjustments; L08 quoted windows; S18; three unmerged funnels; CAP-457 orphans); Founder dashboard (7 cards; directional; cohort-incomplete; Founder-only weekly record w/ snapshots); reliability (dead letters never dropped; 5m probe liveness-from-lastSuccessAt ×1.5/×3; DECISIONS-LOCKED #5 dispositions); redrive w/ F-22 fail-closed + action-time revalidation; UTM dictionary + pure generator; SEO render-only view ("—" never zero; optional GSC no-op unconfigured); analytics erasure reconciled to the bible lifecycle (detach via the engine; vendor-confirm only; CMP shares the pipeline); clientEmit (catalog+consent gated; forged names reject+log; domain classes never minted). **P7-CLEANUP gated on B2** (its own dep line). | `c4d0156` | +28 tests (857) |
 | 2026-09-10 | ✅ **P7G-01…06 — 7-GROWTH COMPLETE (6/6)** — assertIndexable (THE only index flip; full quoted predicate; 404/410+nofollow mapping; FATAL-M17-01 provenance pairing fail-closed; l.288 deepen columns); JSON-LD FATAL-M17-C1 (AggregateRating ≥3 distinct HUMANS, M5-only, structural persona/staff/editorial exclusion; exact visible count); FAQ/sitemap/slug-301/post-edit-rerun; rel+OG+noindex family (shared sponsored shape; CAP-486 helper; card default-noindex; immutable OG keys); honest-empty + visit.commit (anchor preserved) + sinceLastVisit (≥3 real or suppress); drip.release PRIMARY cron (itemsPerDay=1, floor 40, supply-announcement notifs); newsletter overlay (single ask, unsubscribe-before-capture, terminal) + the full M14 knob set seeded. | `b810d39` | +29 tests (829) |

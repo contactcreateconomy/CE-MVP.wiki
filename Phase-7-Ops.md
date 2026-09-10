@@ -1,4 +1,4 @@
-# Phase 7 — Ops (P7O) — 9/9 COMPLETE + P7-CLEANUP gated on B2 (2026-09-10)
+# Phase 7 — Ops (P7O) — 9/9 COMPLETE + P7-CLEANUP ✅ (2026-09-10) — PHASE 7 58/58
 
 Founder analytics, reliability, UTM/SEO tooling, subject erasure, and the legacy cleanup that closes the transition. Catalog: `docs/03-slices/SLICE-CATALOG-PHASE7-OPS.md`.
 
@@ -13,6 +13,6 @@ Founder analytics, reliability, UTM/SEO tooling, subject erasure, and the legacy
 | P7O-07 | /admin/seo health + GSC pull | P7O-01, P3-01, P7A-06 | ✅ 2026-09-10 `c4d0156` |
 | P7O-08 | Analytics subject erasure (CMP OQ#3 not wired) | P1-07, P7O-03 (consume) | ✅ 2026-09-10 `c4d0156` |
 | P7O-09 | Client observational emit + forged-name reject | P1-07, P7T-13 (fail-closed) | ✅ 2026-09-10 `c4d0156` |
-| P7-CLEANUP | Legacy retirement + canonical tightening (00-TRANSITION closeout) | **all strangler ports complete** (P4-13, P5-02/03, P6-03, P7T-01, P7O-03, P7E-14, P2-01/P3-01) | ⬜ last |
+| P7-CLEANUP | Legacy retirement + canonical tightening (00-TRANSITION closeout) | **all strangler ports complete** (P4-13, P5-02/03, P6-03, P7T-01, P7O-03, P7E-14, P2-01/P3-01) | ✅ 2026-09-10 `6d1c832` |
 
 **Notes:** P7O-02's dashboard — charts (A2) have **no spec** (logged decision): flag before building, don't invent a chart kit. P7-CLEANUP drops the legacy `forum*` tables — the moment the whole strangler plan cashes out.

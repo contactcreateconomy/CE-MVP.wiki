@@ -11,12 +11,11 @@ This wiki is the **step-by-step execution tracker** for building Createconomy fr
 | [[Progress Tracker]] | Live per-slice status — **updated after every slice** |
 | [[Founder Review Queue]] | Everything needing founder action/decision/final-validation review — the checklist for the final pass |
 
-## Current status (2026-09-06)
+## Current status (2026-09-10) — PLATFORM MVP CODE COMPLETE
 
-- **Done:** Phases 1–4 code-complete · Phase 5 code-complete · **Phase 6 code-complete (P6-01…18)** — the canonical /feed (four index-scan sorts, session controls, hero/vibing/featured chrome with the CAP-423 curation firewall), /search, the M10 resource store (quota ledger 5/day–20/week, sandboxed viewer, contribute intake, admin review/forge/publish/takedown/kill-gate), and the complete M11 money path: /sell/apply → /admin/store validation with THE LOCK (`validationState=approved_locked`) → enforcement (pause/strike/breaker/emergency-pull) → /go both-branch BUY gate → public storefront + product detail + shadow-post discussion + settlement crons (Amazon excluded from reconcile per CAP-261). 643/643 tests, lint clean, coverage 572/572.
-- **Backend live:** Convex dev deployment `watchful-chameleon-570` (schema + seeds + 25 crons; all functions pushed).
-- **Next up:** **Phase 7 — Admin/Core · Trust · Economy · Growth · Ops** (58 slices; wave-4-editorial screen needs founder review first). The P4 + P5 exit-gate E2Es run when the founder sets the deferred keys (**G3 GLM · G4 classifier · G6 Twilio**); B2 composer cutover still open.
-- **Work branch:** `002-phase5` (PR target `001-default`).
+- **Done: ALL SEVEN PHASES, 83/83 slices.** Phase 7 (58 slices) finished with the M12 economy engine, M13 moderation stack, trust/legal/CMP, admin core, SEO/indexability + M14 retention, and the OPS consoles — closed by **P7-CLEANUP (`6d1c832`)**: every legacy `forum*` table dropped (schema + live), `users` tightened to bible-required, canonical authority only. **865/865 tests, typecheck/lint clean, coverage 572/572, live on `watchful-chameleon-570`.**
+- **Remaining is founder-owned only** (the consolidated checklist is [[Founder Review Queue]]): G3 GLM + G4 classifier keys (P4 exit-gate E2E) · G6 Twilio (P5 exit-gate E2E) · legal copy publish · Readiness Category-8 calibration · design sign-offs · pre-launch gates (lawyer review, signup.mode=open).
+- **Work branch:** `004-phase7` (PR target `001-default`).
 
 ## Key links
 

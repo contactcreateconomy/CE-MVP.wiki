@@ -71,11 +71,20 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 
 ---
 
-## E. P7-CLEANUP execution plan + decisions needed (added 2026-09-10 — the final build slice)
+## E. P7-CLEANUP execution plan + decisions needed (added 2026-09-10 — the final build slice) — ✅ EXECUTED 2026-09-10 (`6d1c832`)
 
-**State:** B2 (composer cutover) is DONE (`b903739`) — the cleanup's dependency line is satisfied. The legacy `forum*` retirement is now purely an execution + 3-decision item. **Nothing below blocks anything else; this closes the 00-TRANSITION RESET.**
+**State:** ~~B2 (composer cutover) is DONE (`b903739`) — the cleanup's dependency line is satisfied.~~ **EXECUTED — the founder approved all three E1 recommendations ("please proceed with cleanup and complete the MVP"); P7-CLEANUP shipped as `6d1c832`. PHASE 7 IS 58/58 AND THE PLATFORM MVP IS CODE COMPLETE.** The 00-TRANSITION RESET is closed: 23 legacy `forum*` tables + `memberships` dropped (schema + live deployment), `convex/forum/` deleted, `users` tightened to bible-required (backfill-then-strict two-phase push; 3 live users patched), `roleAssignments` required-set enforced, zero legacy references (word-boundary grep, tested). Suite 865/865 · coverage 572/572.
 
-### E1. Founder decisions needed BEFORE the cleanup commit (blocking the 58th slice)
+### E1. Founder decisions — ✅ all three executed per recommendation (2026-09-10)
+1. ~~/campaigns retire or port~~ → **RETIRED** (route deleted).
+2. ~~Legacy /settings scope~~ → **legacy page retired; `/profile` + `/settings` now `redirect("/settings/profile")`**.
+3. ~~Media upload canonicalization~~ → **ported** (`convex/media.ts`: `generateUploadUrl` with CAP-013 rate + writeAudit; `getStorageUrl`).
+
+### E2-notes. Two technical notes from the cleanup execution (flagged, not blocking)
+- **`users.tokenIdentifier` stays schema-optional (documented deviation):** `@convex-dev/auth` assigns the auth subject only AFTER the users row is created, so it cannot be present at insert; sessions resolve via the library `getAuthUserId`, not this field. All other bible-required fields ARE schema-required (catalog criterion b).
+- **Future OAuth wiring requires profile-callback extension:** GitHub/Google/Facebook are unwired today; when the founder adds client IDs, each provider's `profile` callback must return the full canonical field set (the Password provider already does — see `convex/auth.ts`). The dev Email magic-link provider has no UI surface; its new-user path would fail strict validation if ever surfaced.
+
+### E1-ARCHIVE. Original decision table (kept for the record)
 
 | # | Decision | Context | Recommendation |
 |---|---|---|---|
@@ -83,7 +92,7 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 | 2 | **Legacy `/settings` (account settings) scope** | `settings-page-client` reads/writes legacy `forum.queries.getViewerSettings`. The CANONICAL settings surface is `/settings/profile` (P5-06, shipped). The legacy page carries account-level bits (display name, notification prefs?) with no canonical CAPs named. | **Retire the legacy page; deep-link `/settings` → `/settings/profile`.** Any account-level fields the founder wants become a register row + slice (no silent port). |
 | 3 | **Media upload canonicalization** | `generateUploadUrl` exists ONLY in the legacy module; two live consumers (composer cover image, affiliate-inventory logo) use it. CAP-013's rate limit exists; the mutation itself was never ported. | **Port it** (mechanical, ~30 lines: `ctx.storage.generateUploadUrl` + CAP-013 rate wrap + CAP-012 audit). NOT optional — two shipped screens depend on it. |
 
-### E2. The mechanical port list (no decisions — executes with the cleanup)
+### E2-ARCHIVE. The mechanical port list (no decisions — ✅ all executed with the cleanup)
 
 Every remaining legacy consumer + its canonical replacement (all exist):
 - `/feed` fallback + `feed-client` → canonical `api.feed.list` (P6-03) — fallback branch deleted.
@@ -98,7 +107,7 @@ Every remaining legacy consumer + its canonical replacement (all exist):
 
 Then: drop the 11 `forum*` tables from `schema.ts`, delete `convex/forum/` (incl. its tests + the `seed-forum` script), tighten `users`/`roleAssignments` validators to bible-required (the P1-01a deviation-1 coexistence window closes — B2 was the last legacy writer of member content), and the zero-reference grep per the catalog's acceptance.
 
-### E3. Standing founder confirmations (consolidated — nothing new, all previously flagged)
+### E3. Standing founder confirmations (consolidated — **these are now the ONLY remaining work**; the build-out is finished)
 
 1. **Keys (block the P4 + P5 exit-gate E2Es):** G3 `GLM_API_KEY` · G4 `MODERATION_CLASSIFIER_API_KEY` · G6 Twilio env (`TWILIO_ACCOUNT_SID`/`AUTH_TOKEN`/`VERIFY_SERVICE_SID`). One sitting sets all three. Founder deferred 2026-09-06 ("will do later").
 2. **wave-4-editorial screen (A10 evidence/diff panel)** — SCREEN-SCORES flags it NEEDS HUMAN REVIEW; do not build without founder input. Its CAPs are otherwise covered.
