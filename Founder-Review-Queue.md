@@ -71,6 +71,48 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 
 ---
 
+## E. P7-CLEANUP execution plan + decisions needed (added 2026-09-10 — the final build slice)
+
+**State:** B2 (composer cutover) is DONE (`b903739`) — the cleanup's dependency line is satisfied. The legacy `forum*` retirement is now purely an execution + 3-decision item. **Nothing below blocks anything else; this closes the 00-TRANSITION RESET.**
+
+### E1. Founder decisions needed BEFORE the cleanup commit (blocking the 58th slice)
+
+| # | Decision | Context | Recommendation |
+|---|---|---|---|
+| 1 | **`/campaigns` page: retire or port?** | The page renders legacy demo data (`forum.queries.listCampaigns`). **No canonical screen exists in the 54-screen inventory** — no CAP owns it. | **Retire** (delete the route). If campaigns matter later they arrive as an M17 UTM surface with a register row, not a legacy revival. |
+| 2 | **Legacy `/settings` (account settings) scope** | `settings-page-client` reads/writes legacy `forum.queries.getViewerSettings`. The CANONICAL settings surface is `/settings/profile` (P5-06, shipped). The legacy page carries account-level bits (display name, notification prefs?) with no canonical CAPs named. | **Retire the legacy page; deep-link `/settings` → `/settings/profile`.** Any account-level fields the founder wants become a register row + slice (no silent port). |
+| 3 | **Media upload canonicalization** | `generateUploadUrl` exists ONLY in the legacy module; two live consumers (composer cover image, affiliate-inventory logo) use it. CAP-013's rate limit exists; the mutation itself was never ported. | **Port it** (mechanical, ~30 lines: `ctx.storage.generateUploadUrl` + CAP-013 rate wrap + CAP-012 audit). NOT optional — two shipped screens depend on it. |
+
+### E2. The mechanical port list (no decisions — executes with the cleanup)
+
+Every remaining legacy consumer + its canonical replacement (all exist):
+- `/feed` fallback + `feed-client` → canonical `api.feed.list` (P6-03) — fallback branch deleted.
+- `/discussions/[slug]` fallback (`discussion-page-loader/-client`) → canonical `posts.getDetail` only (P4-13).
+- `thread-composer` → canonical `comments.create` (P5-02).
+- Profile surfaces (`profile-page-client`, `users/[handle]`) → canonical `profile.page.getProfilePage` (P5-07).
+- `/leaderboard` → canonical `leaderboardProjections` (P6-03's Podium data; P7E-07 writes it).
+- Shell chrome (`top-post-hero-section`, `whats-vibing-widget`, `right-sidebar`) → canonical `feed.getChrome` (P6-03: hero/vibing/featured).
+- `shared-data-context` → a small canonical `categories.list` query (reads configKeyRegistry/`categories.content` — CAP-022's own data) + `notifications.reads.list` unreadCount.
+- `forum-profile-ensurer` → retire (canonical `setup.upsertBasic` bootstrap owns member creation).
+- `use-cover-image-url` / `use-cursor-pagination` hooks → inline or swap to canonical helpers.
+
+Then: drop the 11 `forum*` tables from `schema.ts`, delete `convex/forum/` (incl. its tests + the `seed-forum` script), tighten `users`/`roleAssignments` validators to bible-required (the P1-01a deviation-1 coexistence window closes — B2 was the last legacy writer of member content), and the zero-reference grep per the catalog's acceptance.
+
+### E3. Standing founder confirmations (consolidated — nothing new, all previously flagged)
+
+1. **Keys (block the P4 + P5 exit-gate E2Es):** G3 `GLM_API_KEY` · G4 `MODERATION_CLASSIFIER_API_KEY` · G6 Twilio env (`TWILIO_ACCOUNT_SID`/`AUTH_TOKEN`/`VERIFY_SERVICE_SID`). One sitting sets all three. Founder deferred 2026-09-06 ("will do later").
+2. **wave-4-editorial screen (A10 evidence/diff panel)** — SCREEN-SCORES flags it NEEDS HUMAN REVIEW; do not build without founder input. Its CAPs are otherwise covered.
+3. **Trust-page + RI + wiki copy** — the seven legal-family routes render `unavailable_pending_legal` until founder publishes copy through the contentVersions system (DECISIONS-LOCKED #9; `legal.contentPublish`). Wiki P0 runbook articles also await source-control authoring (`wiki.deploySync` is live).
+4. **Readiness Category 8 (ranking calibration reviewed)** — `ranking.calibration.reviewed` seeds FALSE; signup.mode=open stays blocked until the founder reviews the `calibration_pending.v1` constants (§13c–13f lists every one).
+5. **F-22 (manual_review redrive semantics)** — OPEN by design; the fail-closed fence + DECISIONS-LOCKED #5 dispositions are the sanctioned interim. A founder call could permanently allow/reject RC-4 redrive.
+6. **E1 BetaBanner** — still ungoverned (no CAP); the CMP overlay deliberately did not steal its mount.
+7. **Design sign-offs:** A8 ladder visual · A2 charts (no spec) · A13 verified badge (no token — data distinctness shipped).
+8. **B2 side-effect to confirm:** the composer's Link button was RETIRED (canonical bodies enforce R-URL; showcase → projectUrl field; commerce → /go). If inline links in bodies are ever wanted, that's a founder decision against R-URL, not a bug.
+9. **Pre-launch-only gates (gate `signup.mode=open` only):** lawyer review of the four legal docs · Readiness Category 8.
+
+
+---
+
 ## D. Pre-launch-only gates (never block build)
 
 1. Lawyer review of the 4 legal docs (seeded; verify content) — gates `signup.mode=open` only.
