@@ -6,15 +6,15 @@
 
 | | |
 |---|---|
-| **Done** | **P1–P6 code complete** (P1 11/11 · P2 8/8 · P3 11/11 · P4 15/15 · P5 12/12 · P6 18/18) |
-| **Remaining** | P4/P5: exit-gate E2Es only (founder keys deferred) · **P7: 10 slices** (7-OPS) |
+| **Done** | **P1–P7 code complete** (P1 11 · P2 8 · P3 11 · P4 15 · P5 12 · P6 18 · P7 57/58 — CLEANUP gated on B2) |
+| **Remaining** | B2 composer cutover → P7-CLEANUP (1 slice) · P4/P5 exit-gate E2Es (founder keys G3/G4/G6) |
 | **Backend** | live on `watchful-chameleon-570` since 2026-09-05 (see repo CHANGELOG) |
 | **Branch** | `002-phase5` (P4 in `001-phase4`, P5+P6 here; PR target: `001-default`) |
-| **Last commit** | `b810d39` — P7G-01…06 growth engine; 7-GROWTH complete (2026-09-10) |
+| **Last commit** | `c4d0156` — P7O-01…09; PHASE 7 CODE COMPLETE 57/58 (2026-09-10) |
 
 ## Next up queue (pick top-most whose deps are ✅)
 
-1. 🔜 **Phase 7 FINAL SUB-BATCH — 7-OPS** (10 slices: analytics/reliability/utm/seo consoles + dead-letter redrive + CAP-453/454 vendor-delete; read `SLICE-CATALOG-PHASE7-OPS.md`). **48/58 done — ECON 18 · TRUST 13 · ADMINCORE 11 · GROWTH 6.**
+1. 🔜 **P7-CLEANUP (the 58th slice)** — legacy forum* retirement. GATED: its dependency line requires the B2 composer cutover (/new-post → canonical posts.createPost) to land first; do B2 then CLEANUP as one final pass. Everything else in Phase 7 is DONE (57/58).
 2. ⏸ **P4 + P5 exit-gate E2Es** — blocked on founder-deferred keys: **G3 GLM** + **G4 classifier** (persona generation + auto-pass + pipeline) + **G6 Twilio env** (member-comment verify). One sitting sets all three; both E2Es run the same session.
 3. ⏸ **B2 — /new-post composer cutover** to canonical `posts.createPost` (legacy forum mutation today). CAP-244's `posts`/`postAffiliateLinks` writes + the ≤50% commercial-density gate ride this.
 
@@ -22,6 +22,7 @@
 
 | Date | Slice / event | Commit | Notes |
 |---|---|---|---|
+| 2026-09-10 | ✅ **P7O-01…09 — 7-OPS COMPLETE; PHASE 7 CODE COMPLETE (57/58)** — analytics engine (effectiveCountable fold; append-only adjustments; L08 quoted windows; S18; three unmerged funnels; CAP-457 orphans); Founder dashboard (7 cards; directional; cohort-incomplete; Founder-only weekly record w/ snapshots); reliability (dead letters never dropped; 5m probe liveness-from-lastSuccessAt ×1.5/×3; DECISIONS-LOCKED #5 dispositions); redrive w/ F-22 fail-closed + action-time revalidation; UTM dictionary + pure generator; SEO render-only view ("—" never zero; optional GSC no-op unconfigured); analytics erasure reconciled to the bible lifecycle (detach via the engine; vendor-confirm only; CMP shares the pipeline); clientEmit (catalog+consent gated; forged names reject+log; domain classes never minted). **P7-CLEANUP gated on B2** (its own dep line). | `c4d0156` | +28 tests (857) |
 | 2026-09-10 | ✅ **P7G-01…06 — 7-GROWTH COMPLETE (6/6)** — assertIndexable (THE only index flip; full quoted predicate; 404/410+nofollow mapping; FATAL-M17-01 provenance pairing fail-closed; l.288 deepen columns); JSON-LD FATAL-M17-C1 (AggregateRating ≥3 distinct HUMANS, M5-only, structural persona/staff/editorial exclusion; exact visible count); FAQ/sitemap/slug-301/post-edit-rerun; rel+OG+noindex family (shared sponsored shape; CAP-486 helper; card default-noindex; immutable OG keys); honest-empty + visit.commit (anchor preserved) + sinceLastVisit (≥3 real or suppress); drip.release PRIMARY cron (itemsPerDay=1, floor 40, supply-announcement notifs); newsletter overlay (single ask, unsubscribe-before-capture, terminal) + the full M14 knob set seeded. | `b810d39` | +29 tests (829) |
 | 2026-09-10 | ✅ **P7A-01…11 — 7-ADMINCORE COMPLETE (11/11)** — four widget rows; /admin/home (R-HOME strip order, ≤8 actions, registered deep-links, bounded reads, stale counters "—" never 0); intervention lifecycle (critical-snooze forbidden, audited); counters cron (failure → intervention, unavailable ≠ zero); S0 cover (+15m/+15m/>4h throttle w/ the quoted banner); queue-load 250/400/500 distinct banners; drip/seo/rank-integrity monitors; /admin/support (quota bounds + CAP-432 escalation, canonical timezone.fix, audit-only notes, masked summary); /admin/wiki (sanitized Markdown, "no article yet", no editor); readiness (5-field rows, 8 categories, CAP-510 wired into BOTH setters reading the LATEST row); platformHealth + five more tables; 7 crons. | `8de5c64` | +35 tests (800) |
 | 2026-09-10 | ✅ **P7T-01…13 — 7-TRUST COMPLETE (13/13)** — canonical /notifications (legacy forum read retired; quota + batched writers at the quoted windows; reply-flood brigade hook never drops the reply); /appeal/[actionId] submit under the full CAP-340 gate set (decides nothing); /legal/intake with the DECISIONS-LOCKED #6 DMCA path + counter/grievance/erasure/takedown (clocks stored instants; dmcaNotices/takedownRequests zero writes; no rawEvents); RI public page + ri.evaluate cron (3/12mo, voided reinstates); six trust routes on the one template (pending until founder publish); provenance footers w/ visible AI label on four hosts; F-14 closed (landing CTA → CAP-014); CMP (consentRecords back-filled, strictly_necessary always, deletion outbox for P7O-08, anonymous fenced on CAP-387, overlay in the CAP-025 slot). | `8e50ddc` | +34 tests (765) |

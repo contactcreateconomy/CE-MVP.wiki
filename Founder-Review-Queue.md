@@ -61,6 +61,8 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 
 13f. **(P7G)** 7-GROWTH flagged defaults — assertIndexable word floors (posts 50 / tool-hub 150 of the quoted 150–300 band / storefront cards 100); affiliate-survivability fraction 0.5; persona-heavy 0.5; drip release hour 9 UTC (M14 default); SSR shell stays fail-closed noindex (the per-post robots flip rides P7O-07's /admin/seo view pairing — flagged, never silently flipped); ogKeys stable-set shape; sinceLastVisit drip-card only when batches exist. All config-keyed or one-line reversible. Review at final validation.
 
+13g. **(P7O)** 7-OPS flagged defaults — probe thresholds ×1.5/×3 at the quoted 5m interval; reconcile no-op pre-PostHog-mirror (Convex authoritative; absence ≠ failure); Founder derivation = CAP-007 first administrator (CAP-452 — no founder marker field exists; same flagged rule as CAP-429); analytics erasure detach bounded at 50 events/request (the sweep continues on confirm); clientEmit consent check reads the latest CMP record; GSC pull unconfigured no-op (vendor integration flagged). **P7-CLEANUP gated on B2** — the final slice forces the composer cutover; sequence B2 → CLEANUP in the final pass. Review at final validation.
+
 **Deferred-to-owner-class (Phase 7 picks these up — never silently dropped):**
 14. MAX intelligence tables (threadIntelligenceRuns/Themes/Positions/Questions) — CAP-132/133.
 15. `commentRankSnapshots` (calibration audit) + `trustHistory` (M12 reputation).
