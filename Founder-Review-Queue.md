@@ -59,6 +59,8 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 
 13e. **(P7A)** 7-ADMINCORE flagged defaults — counters stale threshold 5m (2 missed ~60s refreshes; the M18 ~60s target rides the 1-min cron floor); counter set = compose-display keys only (no platform enum); S0 escalation ladder 15m/30m (R-S0-COVER names +15m steps; the Founder rung at 30m is the second step); queue-load banners daily-bucketed; readiness Category 8 (`ranking.calibration.reviewed`) seeds FALSE — honest blocked until the founder reviews the calibration_pending set (Readiness Category 8 owns the real pass); content-safety category fails closed on the G4 classifier key (founder-deferred); wiki P0 articles pending source-control authoring (deploySync runs when articles land); support summary allowlist is the fenced OQ#2 set. Review at final validation.
 
+13f. **(P7G)** 7-GROWTH flagged defaults — assertIndexable word floors (posts 50 / tool-hub 150 of the quoted 150–300 band / storefront cards 100); affiliate-survivability fraction 0.5; persona-heavy 0.5; drip release hour 9 UTC (M14 default); SSR shell stays fail-closed noindex (the per-post robots flip rides P7O-07's /admin/seo view pairing — flagged, never silently flipped); ogKeys stable-set shape; sinceLastVisit drip-card only when batches exist. All config-keyed or one-line reversible. Review at final validation.
+
 **Deferred-to-owner-class (Phase 7 picks these up — never silently dropped):**
 14. MAX intelligence tables (threadIntelligenceRuns/Themes/Positions/Questions) — CAP-132/133.
 15. `commentRankSnapshots` (calibration audit) + `trustHistory` (M12 reputation).
