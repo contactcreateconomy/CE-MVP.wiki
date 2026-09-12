@@ -130,4 +130,26 @@ Then: drop the 11 `forum*` tables from `schema.ts`, delete `convex/forum/` (incl
 
 ---
 
+## F. Docs-vs-code audit (2026-09-12) — findings + resolutions (commits `370b194`…`bbe19a3`)
+
+*The founder-requested full verification: every doc read, the build checked against them. Most claims held; the exceptions below were remediated same-session. Nothing here blocks the final validation pass — §A/§E3 remain the actual work.*
+
+**Resolved by the audit (no founder action needed):**
+- **Live authz bug** — `roleAssignments.role` camelCase vs the catalog's snake_case permission keys made `/admin/support` unreachable by ANY role. Roles moved to bible snake_case (`store_operator`/`support_operator`), pushed live, exact-match gates, founder row verified intact (1 active administrator).
+- **`/sell` Rocketeer Dashboard** — CHANGELOG/wiki claimed it (`94602b4`); the screen never existed (backend only). Built per SLICE-P6-16/CONTRACT-6-sell incl. the CAP-525 two-field self-report and A13-fenced copy keys.
+- **Rating form on `/tools/[slug]`** (KNOWN-UI-GAPS #2) — built with the W2-E6 N/A scope + cursor pagination; both KNOWN-UI-GAPS rows struck.
+- **CAP-244** — R-COMPOSER gates now enforced server-side in `posts.createPost` (own approved ≤5 · active store · ≤50% 30d density).
+- **Rocketeer badge lifecycle** — minted provisional at approve, finalized at activation, revoked at CAP-266 (previously never written despite register rows).
+- **Bible conformance** — store statuses/contributionIntent → unions; `submitted`/`under_review`/`paused` mappings; `evidence_gap`; postReviews verdict fields; `contentVersions` backfilled; 9 table dispositions; `pulsar`→`nebula`; role line de-camelCased. All in BIBLE-FIXES.
+- **cap-coverage gate now enforces** (exits non-zero) — the CI "572/572 gate" was informational-only.
+- **12 stale docs de-staled** (PROJECT-STATUS superseded banner; DEV-HANDOFF Immediate 1–5 struck; AGENTS/README/SETUP/00-ROUTES/SCREEN-SCORES/etc.).
+
+**Flagged defaults from the audit (review at final validation — none blocking):**
+1. **CAP-244 register annotation** — the row's `postAffiliateLinks` write-target belongs to the operator/editorial placement system (M11 scope note: that join is id-typed to `affiliateLinks`, and storefront products have no such row). The member path writes the validated product refs on the post. If the founder wants storefront products in `postAffiliateLinks`, that's a schema decision for the operator-placement pass.
+2. **CAP-266 emergency pull writes `status=paused`** — the bible's product enum has no "pulled" literal; the audit chose `paused` (mirrors CAP-264 operator store-pause; audit reasonCode preserves the emergency distinction). Confirm or mint a literal.
+3. **Style fences** — glow-effect's sky palette (sanctioned hues, no tokens for 3 stops) + 3 deliberate optical px offsets catalogued in DESIGN-SYSTEM-OPEN-ITEMS; snap only if the kit grows tokens.
+4. **postReviews verdict-form fields** (`verdictSummary`/`pros`/`cons`) are schema-optional with composer passthrough — the review FORM doesn't collect them yet (form spec unconfirmed vs CONTRACT-2; not invented).
+
+---
+
 *When an item is resolved, strike it here and note the resolution; this page is the checklist for the final validation pass.*

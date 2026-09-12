@@ -23,7 +23,7 @@ Feed system, search, resource store, seller storefront + affiliate. Catalog: `do
 | P6-13 | /sell/apply eligibility + application | P6-12, P5-05/06, P1-06 | ✅ 2026-09-06 `8a6fc1b` |
 | P6-14 | /admin/store validation (request → inspect → lock) | P6-12/13, P3-01/04/05, P1-10, P1-06 | ✅ 2026-09-06 `70af875` |
 | P6-15 | /admin/store enforcement (pause/strike/breaker/pull/revoke) | P6-14, P3-01, P1-03 | ✅ 2026-09-06 `94602b4` |
-| P6-16 | /sell dashboard: products/analytics/evidence (A13 fenced) | P6-12/13/14, P3-04 | ✅ 2026-09-06 `94602b4` |
+| P6-16 | /sell dashboard: products/analytics/evidence (A13 fenced) | P6-12/13/14, P3-04 | ✅ 2026-09-06 `94602b4` — **backend only; the dashboard UI was missing and BUILT 2026-09-12 `94ec599`** (docs-vs-code audit) |
 | P6-17 | /go/[linkId] BUY interstitial — **the money-path slice** | P6-12, P6-14, P1-07, P1-06 | ✅ 2026-09-06 `94602b4` |
 | P6-18 | Public storefront + product detail + shadow-post discussion | P6-12/14/16/17, P5-02, P5-07, P3-05 | ✅ 2026-09-06 `c7b38d1` |
 
