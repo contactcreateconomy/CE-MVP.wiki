@@ -152,4 +152,22 @@ Then: drop the 11 `forum*` tables from `schema.ts`, delete `convex/forum/` (incl
 
 ---
 
+## G. Code-review remediation (2026-09-13) — flagged items (commits `3840d8d` PASS-1 + `8379d0a` PASS-2)
+
+*A full-repo code review (11 finder angles + adversarial verification per finding) confirmed and fixed 10 critical defects (PASS-1: CI-red prerender, dead feed links, /search 500s, BUY clicks unrecorded, CAP-244 edit bypass, qualify self-similarity deadlock, held-rating aggregate skew, destructive requestEdit, getViewUrl paywall bypass, unauthenticated markConverted) and the full 20-item confirmed backlog (PASS-2: feed underfill/dup-pages/category, notification deep-links + pagination, season-1 hardcodes ×9, appeals vocabulary, report dedupe, signal damp wiring, waitlist join route, composer affordances, toolId typing, listOwnProducts, analytics k-gates, driftCheck, recentSubmissionCount, requireUser consolidation, formatter + handle dedupe, /signin no-env guard). Suite **949/949** (+47), typecheck/lint clean, coverage 572/572, no-env CI build passes the full route table. **Not yet pushed live** — the convex dev push (Bucket-1) rides the next deploy session. The items below need a founder/spec call or a final-validation eyeball — none blocking, all in the commits + CHANGELOG.*
+
+**Product-decision-class (needs a spec call before wiring):**
+1. **Appeals structural gap** — `admin/sanctions.ts` (warn/strike/restrict/suspend/terminate) writes auditLog/trustHistory/strikes/capabilityRestrictions but **no `moderationActions` row**, and `appeal.submit` takes a moderationActions id — so sanctioned members currently have no appealable row and `TERMINATE_ACTIONS`' 30-day window is unreachable. Related: moderator-applied content actions carry the moderator as actor, and there is no by-sanctioned-user index. PASS-2 fixed the reachable part (the member appeal list now matches the real `auto_gate_*` writer family); wiring sanctions into moderationActions (+ possible schema index) is the open product call.
+2. **Waitlist IP rate-limit unreachable** — Convex mutations never see the client IP, so signin/waitlist State 7 / rate-limited-ip (CAP-016 class) can't fire from a mutation. The pages map the state for whenever an http/edge entry point lands (same class as CAP-217 in §13d).
+
+**Flagged-defaults-class (`calibration_pending.v1` convention — review at final validation):**
+3. `SUSPECTED_EVENT_DAMP = 0.4` — event-level suspected-automation dampening (register says "fractional weight", names no number; actor-level factors read the stored flag row — not invented). No detector writes suspicion yet (CAP-286 future work); the award path is wired for when they land.
+4. `WISHLIST_SUPPRESSION_K = 10` — M11 R-ANALYTICS requires wishlist suppression stronger than the k≥5 cell gate; 10 = 2× the cell k (register-unnamed). All three /sell buckets now k-gate their own sample (`ANALYTICS_CELL_K = 5`).
+5. **driftCheck cadence tradeoff** — hourly pass is audit-fed incremental (blind to drift caused by semantics-changing deploys with zero new rating activity), backstopped by a full pass every 24h + `args.full` operator force (24 full scans/day → 1).
+6. **Composer cover preview** — CONTRACT-2-compose OQ5 leaves composer media ungoverned; the minimal honest read-back shipped (storageId → preview + remove affordance). Replace if a preview state is ever specified.
+7. **R-URL parity mirror** — the real body gate lives in `posts.ts`; the composer consumes a mirrored predicate exported from `lib/urlGuards.ts`, kept honest by a 17-case parity test. Fold into one implementation if posts.ts ever gets an ownership-friendly seam.
+8. **Analytics small-sample honesty** — store windows with <5 views (or <5 verified conversions) now render "—" where they previously leaked the small count; that leak was the finding being fixed.
+
+---
+
 *When an item is resolved, strike it here and note the resolution; this page is the checklist for the final validation pass.*
