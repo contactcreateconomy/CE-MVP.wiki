@@ -10,13 +10,13 @@
 | 1 | Static / type-level | Type errors monorepo-wide, lint | `tsc --noEmit`, ESLint 9 + `eslint-config-next` | ✅ In CI |
 | 2 | Unit — frontend | Pure logic: formatters, guards, `isConvexConfigured()`, zustand stores | **Vitest** | ✅ In CI |
 | 3 | Component | React 19 components: feed cards, auth modal, admin panels | **Vitest + React Testing Library + jest-dom + user-event** | ✅ In CI |
-| 4 | Unit — Convex backend | Pure helpers in `convex/lib`, validators, ranking/eligibility math | **Vitest run from repo root targeting `convex/`** | 🔴 Gap — 0 test files in `convex/` |
+| 4 | Unit — Convex backend | Pure helpers in `convex/lib`, validators, ranking/eligibility math | **Vitest run from repo root targeting `convex/`** | ✅ Landed 2026-09-13 — 54 tests over handle/hash/classifier/glm/urlGuards in `tests/convex/`, `pnpm test:convex` |
 | 5 | Integration — backend | Convex mutations/queries vs a **dedicated testing deployment**, auth context, rate-limiter behavior | **Vitest + `ConvexHttpClient`** (Convex's documented pattern; never test against dev `watchful-chameleon-570`) | 🔴 Gap |
 | 6 | End-to-end (browser) | Sign-up, `/new-post` TipTap flow, submit → H-SAFE hold → qualify, admin queue actions | **Playwright** (Cypress = alternative; Playwright wins: multi-tab for auth popup, 3 engines, CI parallelism) | ✅ Landed 2026-09-13 (`10fece9`) — config + 3 smoke journeys green, `pnpm test:e2e` |
-| 7 | Accessibility | Radix UI keyboard traps, modal focus, contrast vs STYLE-KIT tokens | **axe-core** — `vitest-axe` (components) + `@axe-core/playwright` (E2E) | 🟡 Installed 2026-09-13 (`10fece9`), first rules pending |
+| 7 | Accessibility | Radix UI keyboard traps, modal focus, contrast vs STYLE-KIT tokens | **axe-core** — `vitest-axe` (components) + `@axe-core/playwright` (E2E) | 🟡 First component rules live 2026-09-13 (ModeToggle axe suite); Radix components next |
 | 8 | Visual regression | STYLE-KIT §11.1–§11.26 component specs staying pixel-true | **Storybook + Chromatic**; lighter: Playwright screenshot assertions | ⚪ Deferred (post-MVP) |
 | 9 | Performance / load | Feed RSC+ISR timings, lazy TipTap chunk, rate-limiter under burst | **Lighthouse CI** (Vercel previews), `@next/bundle-analyzer`, **k6** for bursts | ⚪ Deferred |
-| 10 | Security / supply chain | Dependency CVEs, secret leaks | **Dependabot** + `pnpm audit` in CI (CodeQL optional; Snyk = paid alt); `gitleaks` for secrets | 🟡 Dependabot live 2026-09-13 (`10fece9`); `pnpm audit` in CI pending |
+| 10 | Security / supply chain | Dependency CVEs, secret leaks | **Dependabot** + `pnpm audit` in CI (CodeQL optional; Snyk = paid alt); `gitleaks` for secrets | ✅ CI gate live 2026-09-13: `pnpm audit --prod --audit-level high` (prod tree clean after next@16.3.3 + @auth/core@0.41.3 + @convex-dev/auth@0.0.95); dev-only advisories tracked via Dependabot |
 | 11 | Smoke / post-deploy | Prod `/feed` renders after Vercel + Convex pushes | Tiny **Playwright smoke suite** post-deploy + uptime monitor (Better Stack / UptimeRobot); PostHog RUM once key lands | 🔴 Gap |
 
 ## Priority order (ratified 2026-09-13)
