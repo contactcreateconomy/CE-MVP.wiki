@@ -4,6 +4,7 @@
 - [[Development Roadmap]]
 - [[Working Agreements]]
 - [[Progress Tracker]]
+- 🧪 [[Testing Strategy]]
 - ⚠️ [[Founder Review Queue]]
 
 **Phases**
