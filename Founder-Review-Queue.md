@@ -25,6 +25,7 @@ After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish →
 | B2 | **/new-post composer cutover**: still writes legacy tables (strangler). Canonical gates (CAP-140/152/153/154) + F-34's →/setup redirect have no UI until cutover. | Cut over during P5-03 or P6 feed work. | Legacy tables are disposable demo data; the real composer must move eventually. |
 | B3 | **A8 tiered-ladder visual sign-off** (design open item) | — | Blocks the ladder surface polish (Phase 7). |
 | B4 | **A2 admin charts have no spec** | Founder must specify before admin analytics is built (Phase 7) | Flag-before-building rule. |
+| B6 | **Private-profile rendering for non-self viewers (security scan item 18)**: `docs/02-contracts/wave-5/CONTRACT-5-u-handle-FINAL.md` (l.25,62) leaves it **unspecified**; search exclusion is a recorded open question. A server-side redaction (identity/bio/badges → opaque projection for non-self viewers of `profileVisibility: private`) already shipped in `11de97e` (stricter than the contract requires). | **KEEP the redaction** (privacy-safe default) unless the founder wants the contract's unspecified behavior back; do NOT invent further behavior. Round-2 scan queue: `docs/06-open-items/SECURITY-FIX-QUEUE-R2.md`. | Spec gap → product decision; no code action pending. |
 | B5 | Open product decisions in `docs/06-open-items/OPEN-DECISIONS.md` (E1 BetaBanner, F-34 routing, F-36 waitlist surfaces, F-38 intervention inbox) + FUTURE-* rows | Non-blocking; discuss at final validation | Already tracked in the PRD. |
 
 ---
