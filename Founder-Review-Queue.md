@@ -11,7 +11,7 @@
 | A1 | **G6 Twilio env**: `TWILIO_ACCOUNT_SID` + `TWILIO_AUTH_TOKEN` + `TWILIO_VERIFY_SERVICE_SID` (`npx convex env set …`) | Mobile verify (CAP-551) → **every member write path becomes testable live** (comments, reactions, posting). Code is live + fail-closed until set. | ⏸ deferred with G3/G4 |
 | A2 | **G4 classifier**: `MODERATION_CLASSIFIER_API_KEY` (+ endpoint) | Auto-pass of clean member content (today every comment/post lands `pending` — held, by design). P4 + P5 exit-gate E2Es. | ⏸ deferred 2026-09-06 |
 | A3 | **G3 GLM**: `GLM_API_KEY` (+ optional base/model) | claims.extract, forge drafting, qualify soft scores. P4 pipeline E2E. | ⏸ deferred 2026-09-06 |
-| A4 | **G1 browser check**: sign in → open `/admin` → confirm it loads | Closes P2-AUTH-CUTOVER condition 2 (the last open condition). | 2 minutes, pending since 2026-09-05 |
+| A4 | **G1 browser check**: sign in → open `http://localhost:3001/admin` → confirm it loads | Closes P2-AUTH-CUTOVER condition 2 (the last open condition). Console extracted to `apps/admin` 2026-09-15; forum `/admin` redirects to :3001. | 2 minutes, pending since 2026-09-05 |
 
 After A1–A3 land: run the **P4 exit-gate E2E** (source → … → publish → renders all 8 types) and the **P5 exit-gate E2E** (persona comment through queue; member comment through verify+consent gates).
 

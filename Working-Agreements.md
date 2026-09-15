@@ -18,7 +18,7 @@ Follow this every dev session, whether you're a human or an AI agent. Full detai
 |---|---|
 | `PRD/01-product-spec/...` | `docs/01-product-spec/...` |
 | `PRD/app` / `cd PRD/app` | repo root |
-| `app/admin/...` (slice paths) | `apps/forum/src/app/(app)/admin/...` |
+| `app/admin/...` (slice paths) | `apps/admin/src/app/admin/...` (port 3001; forum `/admin` redirects) |
 
 **Routes** — live names are canonical (00-ROUTES, founder-approved; contracts may use older names — never rename live routes):
 
@@ -40,7 +40,7 @@ Follow this every dev session, whether you're a human or an AI agent. Full detai
 ## Non-negotiable architecture rules
 
 - **Never write a legacy `forum*` table** (00-TRANSITION: RESET + strangler; legacy tables are read-only transitional, dropped in `P7-CLEANUP`).
-- **The forum app owns ALL MVP routes**; `apps/{admin,seller,marketplace}` stay parked placeholders.
+- **`apps/admin` owns `/admin/*`** on port 3001 (forum redirects `/admin` there). `apps/{seller,marketplace}` stay parked placeholders.
 - `convex/schema.ts`, `convex/crons.ts`, shared registries: **one integration pass per phase** — no parallel edits.
 - Screens must match their §11 component specs; built components already matching are the reference standard.
 - **Extend, don't rebuild:** `/feed`, `packages/auth-ui` modal, `/discussions/[slug]` are verified reference implementations.
@@ -57,6 +57,6 @@ Follow this every dev session, whether you're a human or an AI agent. Full detai
 ## Verification environment
 
 - Dev DB: Convex deployment `watchful-chameleon-570` (already authenticated on the founder Mac; `npx convex login` elsewhere).
-- Run: `pnpm dev` → http://localhost:3000 (`/` → `/feed`).
+- Run: `pnpm dev` → http://localhost:3000 (`/` → `/feed`). `pnpm dev:admin` → http://localhost:3001 (`/` → `/admin`).
 - Seeded already: forum demo content, categories, config registry, 4 legal docs (v1 published), platform bootstrap.
 - Note for CI later: `pnpm build` currently needs `NEXT_PUBLIC_CONVEX_URL` at build time (admin pages prerender without the `isConvexConfigured()` guard) — fix or provide env before enabling CI.
